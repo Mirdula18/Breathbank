@@ -14,6 +14,7 @@ gate is green. Commit after each ticked item (Conventional Commits).
 | 3 Swaps | Done |
 | 4 Gemini layer | Done; live eval run pending (needs your key) |
 | 5 Quality hardening | `npm run check` green; 20/20 E2E (Chromium + mobile); Lighthouse and Stryker runs pending |
+| 4b Server-held key | Done (0.2.0); Cloudflare secret, WAF rule and Google quota to set in the dashboards |
 | 6 Submission | Not started |
 
 ---
@@ -90,6 +91,17 @@ coverage 100 % lines.
 
 **Gate 4:** S8 works end to end with a real key; with a broken key or 429 the app
 degrades to templates without errors in the console.
+
+## Phase 4b — Server-held Gemini key (0.2.0)
+
+- [x] `server/*` (env, http, origin, rateLimit, gemini REST, model, handleTask) + `functions/api/gemini/{status,explain,routine}.ts`.
+- [x] `ExplainContextSchema`; prompts and schemas built server-side only (no open relay).
+- [x] `tsconfig.functions.json`, `wrangler.toml`, `.dev.vars.example`, `npm run dev:api`; ESLint zone src ↛ server/functions.
+- [x] Client: `services/gemini/proxy.ts`, `AiAuth` + `makeCall`, `runTask(call)`, `useAiAuth`, status probe, Settings disclosure.
+- [x] Tests: `tests/unit/server/*`, proxy + server-mode pipeline, component server mode, `serverAi.spec.ts` e2e.
+- [x] Docs: SECURITY §3, ARCHITECTURE ADR 014/015, AI_DESIGN §2–3, README deploy steps.
+- [ ] Cloudflare: `GEMINI_API_KEY` secret (Production + Preview), `NODE_VERSION=22`, WAF rule on `/api/*`.
+- [ ] Google Cloud: API quota + budget alert for the key's project.
 
 ## Phase 5 — Quality hardening (1 day)
 

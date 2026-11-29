@@ -14,22 +14,54 @@ numeric field. The app is fully functional without AI (templates in `domain/temp
 
 ## 2. Model and transport
 
-- SDK: `@google/genai` (pinned exact version), imported dynamically inside
-  `services/gemini/client.ts` only when a key exists.
+Two transports, one pipeline. `useAiAuth()` picks **own key > server key > none**, and
+`ai/shared/transport.ts` turns that into a `call(signal)` for `runTask`
+(cache → cooldown → call → guard → cache). The cache key includes the auth mode.
+
+| | Server key (default) | Own key (optional override) |
+|---|---|---|
+| Where the call runs | Pages Function (`functions/api/gemini/*`) | Browser |
+| Client sends | data only: `{ context, model? }` or `{ description, model? }` | full prompt via the SDK |
+| Prompt and schema built by | the server, from the same `src/ai/*/prompt.ts` and `schema.ts` | the browser |
+| Gemini client | REST with `fetch` (`server/gemini.ts`) | `@google/genai`, lazy-loaded |
+| Key | Cloudflare secret `GEMINI_API_KEY`, `x-goog-api-key` header | user key, memory / sessionStorage |
+
 - Model ids in `src/services/gemini/models.ts`:
   `DEFAULT_MODEL = 'gemini-3.5-flash-lite'`, `QUALITY_MODEL = 'gemini-3.8-flash'`.
   Never hard-code ids elsewhere. Re-check Google's models page before submission.
-- Call: `ai.models.generateContent({ model, contents, config })` with
-  `systemInstruction`, `responseMimeType: 'application/json'`, `responseJsonSchema`,
-  `temperature: 0.3`, `maxOutputTokens: 1200`, default safety settings.
-- Timeout 20 s via `AbortController`; no automatic retries on 4xx/429.
+  The server uses `body.model` only if it is in `MODELS`, else `env.GEMINI_MODEL`
+  (`wrangler.toml` `[vars]`), else `DEFAULT_MODEL`.
+- Generation settings (both paths): `systemInstruction`, `responseMimeType: 'application/json'`,
+  `responseJsonSchema`, `temperature: 0.3`, `maxOutputTokens: 1200`, default safety settings.
+  REST: `POST …/v1beta/models/{model}:generateContent`, answer read from
+  `candidates[0].content.parts[0].text`.
+- Timeout 20 s via `AbortSignal.timeout` (browser → proxy 25 s); no automatic retries on 4xx/429.
+- Server error mapping: upstream 400/401/403 → `rejected` (502), 429 → `rate-limited` (429),
+  anything else → `upstream` (502), unreadable answer → `bad-json` (502). Browser mapping of
+  proxy replies: 401/403/503 → `rejected`, 429 → `rate-limited`, others → `network`.
+  Every failure falls back to templates.
+- The browser runs the schema, id and numeric guards on every answer, whichever path it took.
 
-## 3. Key handling (BYOK)
+## 3. Key handling
 
+### 3.1 Server key (default)
+
+- Only in the Cloudflare secret `GEMINI_API_KEY` (Production and Preview); `.dev.vars` locally.
+- `GET /api/gemini/status` → `{ enabled, model }`; asked once per page load
+  (TanStack Query, `staleTime: Infinity`). Any failure means "no server AI".
+- The proxy refuses foreign origins (403), rate-limits per IP (429), caps bodies at 8 KB and
+  validates input (`ExplainContextSchema`; description ≤ 600 chars, sanitised). It never
+  accepts a prompt or schema from the browser, so it is not a general Gemini relay.
+  Details and the WAF/quota limits: `SECURITY.md §3.1`.
+
+### 3.2 Own key (BYOK, optional)
+
+- Settings shows "Use my own key instead (optional)" when the site provides AI; otherwise the
+  key form is the main way to turn AI on.
 - `keyStore` keeps the key in a module-scoped variable; `rememberKey` → also `sessionStorage`.
-- Format pre-check `^[A-Za-z0-9_\-]{30,60}$`, then a 1-token validation call.
+- Format pre-check `^[A-Za-z0-9_-]{30,60}$`, then a 1-token validation call.
 - The key is never logged, never placed in a URL, never included in error messages
-  (`errors.ts` redacts any substring equal to the key before surfacing).
+  (`redactKey` replaces any substring equal to the key before surfacing).
 - Settings explain: personal key, stays in this browser, sent only to Google; use a key
   restricted to the Gemini API; "Forget key" clears memory and sessionStorage.
 
@@ -171,6 +203,8 @@ The app itself never logs (lint rule `no-console`; no telemetry).
 ## 9. Privacy note (shown in Settings)
 
 Sent to Google when AI is on: city name, nicknames, age bands, sensitivities flag,
-computed numbers, and (for "Describe your day") the text you typed. Not sent: coordinates,
-real names (use nicknames), your key to anyone but Google. Free-tier API data may be used
+computed numbers, and (for "Describe your day") the text you typed — to this site's
+`/api/gemini/*` function (which forwards it to Google and keeps nothing) or, with your own
+key, straight to Google. Not sent: coordinates, real names (use nicknames), your key to anyone
+but Google. Free-tier API data may be used
 by Google to improve products — use the AI features accordingly.

@@ -46,13 +46,15 @@ Household + day + home ─────────────┼─► dose per
                                     ├─► Home Air model (indoor PM2.5 by hour)
                                     └─► swap engine ─► Δdose, ΔCO₂ ─► ranked swaps
                                                           │
-                     optional Gemini (your key) ──────────┴─► plain-language "why" (EN / हिन्दी)
+          Gemini (site key via /api, or your own) ────────┴─► plain-language "why" (EN / हिन्दी)
 ```
 
 **Code computes, Gemini words.** Every number comes from a live API response or a pure,
 unit-tested function. Gemini only (1) turns "describe your day" text into a draft routine
 you confirm, and (2) explains swaps using numbers it is given — a guard rejects any number
-it didn't receive. Without a key, the whole app works with built-in explanations.
+it didn't receive. AI works out of the box with the site's key, held as a Cloudflare
+secret in a Pages Function; you can use your own key instead. Without either, the whole app
+works with built-in explanations.
 
 Details: [Architecture](docs/ARCHITECTURE.md) · [Models & formulas](docs/MODELS.md) ·
 [AI design](docs/AI_DESIGN.md) · [Data sources](docs/DATA_SOURCES.md)
@@ -65,24 +67,53 @@ cd breathbank
 npm ci
 npm run dev          # http://localhost:5173
 ```
-No environment variables or API keys are needed. To try AI features, open
-**Settings → Gemini key** and paste your own key (kept in memory for this tab only).
+No environment variables or API keys are needed: `npm run dev` has no Pages Functions, so the
+app runs without server AI. To try AI features there, open **Settings → Gemini key** and paste
+your own key (kept in memory for this tab only).
+
+To run the Pages Functions with a server key locally:
+
+```bash
+cp .dev.vars.example .dev.vars   # gitignored — put your key after GEMINI_API_KEY=
+npm run dev:api                  # build, then wrangler pages dev dist (http://localhost:8788)
+```
+
+Delete or empty `.dev.vars` before `npm run e2e`: the end-to-end tests expect no server key.
 
 Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run e2e`.
+
+## Deploy (Cloudflare Pages)
+
+1. **Workers & Pages → Create → Pages → Connect to Git**, pick this repo.
+   Build command `npm run build`, output directory `dist`.
+2. **Settings → Variables and Secrets** — add for **both Production and Preview**:
+   - `NODE_VERSION` = `22` (plain text)
+   - `GEMINI_API_KEY` = your key, type **Secret** (encrypted)
+
+   Or from a terminal: `npx wrangler pages secret put GEMINI_API_KEY --project-name breathbank`
+   (this sets Production; add the Preview copy in the dashboard). `GEMINI_MODEL` comes from
+   `wrangler.toml`; never put the key there.
+3. Optional: `ALLOWED_ORIGINS` (comma-separated) if another origin, such as a custom domain
+   in front of a different host, must call `/api/gemini/*`. Same-origin calls need nothing.
+4. Redeploy (secrets apply to new deployments), then check
+   `https://<your-site>/api/gemini/status` returns `{"enabled":true,…}` and no key.
+5. Limit spend before sharing the URL: a WAF rate-limiting rule on `/api/*` and a quota +
+   budget alert on the Google Cloud project that owns the key (see [SECURITY.md](SECURITY.md) §3).
 
 ## Quality
 
 - **Code quality:** strict TypeScript; lint budgets as errors (complexity ≤ 8, functions ≤ 50
   lines, files ≤ 200 lines); layered architecture enforced by lint. [Details](docs/CODE_QUALITY.md)
 - **Security:** no secrets in the repo; strict CSP with no `unsafe-inline` and Trusted Types;
-  bring-your-own-key held in memory; validated inputs and AI outputs. [SECURITY.md](SECURITY.md)
+  Gemini key held as a Cloudflare secret behind a closed proxy (own key optional, memory only);
+  validated inputs and AI outputs. [SECURITY.md](SECURITY.md)
 - **Testing:** 209 unit, property and component tests (99.6 % line coverage; 100 % in the
   domain layer) plus Playwright journeys on desktop and mobile with axe and CSP checks.
   [Testing](docs/TESTING.md)
 - **Accessibility:** WCAG 2.2 AA; axe-clean on every screen; full keyboard; tables behind
   every chart. [Accessibility](docs/ACCESSIBILITY.md)
-- **Efficiency:** no UI/chart/icon libraries; the AI layer and SDK load only when a key is
-  used; initial JS 117.65 KB gzip, CSS 4.9 KB.
+- **Efficiency:** no UI/chart/icon libraries; the AI layer loads only when AI is used and the
+  SDK only with your own key; initial JS 117.65 KB gzip, CSS 4.9 KB.
 
 ## Data sources and attribution
 

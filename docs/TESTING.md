@@ -54,6 +54,15 @@ branches 90; per-folder `src/domain/**`: lines 100, branches 95. CI fails below.
 - Zod rejects mismatched array lengths and wrong types; physical-bounds → null + flag.
 - `http`: timeout, 2 retries with backoff, no retry on 4xx, abort on unmount.
 - Key redaction in every error path.
+- `proxy`: status failures (404, HTML from `vite dev`, network) mean "no server AI";
+  401/403/503 → rejected, 429 → rate-limited; server-mode tasks send data only and are still guarded.
+
+**Server** (`tests/unit/server/`, `// @vitest-environment node`)
+- `status` with and without a key (key never in the body); 405 on the wrong method.
+- `handleTask`: bad origin 403, rate limit 429 + `Retry-After`, no secret 503, oversized or
+  invalid body 400, upstream 400/401/403/429/500 and timeouts mapped without echoing the key.
+- Happy path: key only in `x-goog-api-key`, never in the URL or the response; prompt and
+  schema built server-side; invalid explain context rejected; routine description sanitised.
 
 ## 3. Property tests (fast-check)
 
@@ -90,8 +99,10 @@ with zero CSP violations, zero console errors and zero axe violations.
 | (every spec) | `support.ts` fixture runs on every test | zero `securitypolicyviolation` events and console errors |
 | `a11y.spec.ts` | every screen light/dark, 360 px & 1280 px | axe zero violations; keyboard-only path completes |
 | `mobile.spec.ts` | Pixel 7 viewport | no horizontal scroll at 320 CSS px; targets ≥ 24 px |
+| `serverAi.spec.ts` | `/api/gemini/status` and `/explain` mocked with `page.route` | describe-your-day form and the Gemini headline appear without opening Settings |
 
-E2E never calls live APIs. A separate manual smoke (`docs/TEST_SCENARIOS.md`) runs
+E2E never calls live APIs. `wrangler pages dev` runs the real functions with no secret, so
+`/api/gemini/status` reports `enabled: false` unless a spec mocks it (keep `.dev.vars` empty). A separate manual smoke (`docs/TEST_SCENARIOS.md`) runs
 against the deployed site with live data before each submission.
 
 ## 6. CI (`.github/workflows/ci.yml`)

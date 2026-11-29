@@ -10,8 +10,10 @@ for security problems. A `/.well-known/security.txt` file points to the same pla
 
 | Asset | Threat | Mitigation |
 |---|---|---|
-| User's Gemini key | leaked via repo, logs, XSS, other origins | BYOK; memory by default; no logging; strict CSP; no third-party scripts; `connect-src` allow-list |
-| User's household data | leaked to third parties | stays in localStorage; only nicknames/age bands/computed numbers go to Google when AI is on |
+| Server Gemini key (primary) | leaked via repo, bundle, logs or responses; abused as a free relay | Cloudflare encrypted secret `GEMINI_API_KEY`, read only inside Pages Functions; never in `dist/`, never logged, never returned; sent to Google in the `x-goog-api-key` header; same-origin check, per-IP limit, server-built prompts (§3) |
+| Gemini quota / bill | scripted abuse of `/api/gemini/*` | WAF rate-limiting rule on `/api/*` and a Google Cloud quota (the real limits); best-effort in-isolate limiter; 8 KB body cap; fixed prompts and schemas |
+| User's own Gemini key (optional) | leaked via logs, XSS, other origins | BYOK override only; memory by default; no logging; strict CSP; no third-party scripts; `connect-src` allow-list |
+| User's household data | leaked to third parties | stays in localStorage; only nicknames/age bands/computed numbers go to Google (via our function or directly with BYOK) when AI is on |
 | App integrity | XSS through AI output or user input | text-only rendering; lint bans `dangerouslySetInnerHTML` and inline `style`; Trusted Types |
 | AI output | prompt injection, invented numbers | delimiters, schema lock, enum/length limits, numeric guard, per-card fallback |
 | Supply chain | malicious/vulnerable dependency | minimal deps, lockfile, `npm audit`, Dependabot, CodeQL, pinned GitHub Actions SHAs |
@@ -51,26 +53,58 @@ Notes:
 - Every header value must be recognised by current browsers (unknown Permissions-Policy
   features log console errors, which cost Lighthouse Best Practices points).
 - `_headers` lives in `public/` so Vite copies it into `dist/`.
+- `_headers` does not apply to Pages Function responses, so `server/http.ts` sets
+  `Content-Type`, `Cache-Control: no-store` and `X-Content-Type-Options: nosniff` itself.
+  The page calls the functions on its own origin, which `connect-src 'self'` already allows.
 
-## 3. Gemini key (bring your own key)
+## 3. Gemini key: server-held by default, bring-your-own optional
 
-The brief requires a frontend-only app and forbids committed secrets. A static bundle
-cannot hold a secret, so each user supplies their own key.
+A static bundle cannot hold a secret, so the key lives in a Cloudflare Pages Function.
+Priority in the browser: **user's own key (if set) > server key > no AI** (built-in templates).
 
+### 3.1 Server-held key (default)
+
+- Stored only as the encrypted Cloudflare secret `GEMINI_API_KEY` (Production and Preview).
+  Never in the repo, `wrangler.toml`, `dist/`, logs or any response. Local testing uses
+  `.dev.vars` (gitignored; `.dev.vars.example` is empty).
+- `GET /api/gemini/status` returns `{ enabled, model }` only.
+- `POST /api/gemini/explain` and `/api/gemini/routine` run one pipeline
+  (`server/handleTask.ts`): method → origin → rate limit → key configured (else 503) →
+  body ≤ 8 KB → task validation → Gemini REST call → `{ result }`.
+- **Not an open relay:** the browser sends data only (`context` or `description`, optional
+  `model` from the allow-list). The server validates it (`ExplainContextSchema`, length caps,
+  `sanitize` + `stripTags`) and builds the system prompt, user message and response schema
+  itself. Client-supplied prompts or schemas are ignored.
+- **Origin check:** only same-origin requests (Origin host = request host) or origins listed in
+  the comma-separated `ALLOWED_ORIGINS` variable; anything else, including no Origin, gets 403.
+  This stops other websites from using the endpoint through visitors' browsers. It does not
+  stop scripts, which can forge the header — the limits below do that.
+- **Rate limits:** `server/rateLimit.ts` allows 20 requests per 10 minutes per
+  `CF-Connecting-IP`, but only within one Worker isolate (best effort). **The real limits are:**
+  1. a Cloudflare WAF rate-limiting rule on `/api/*` (for example 30 requests per minute per IP,
+     block for 10 minutes), and
+  2. a Google Cloud quota on the Generative Language API for the project that owns the key
+     (requests per minute and per day), plus a billing budget alert.
+- The key is sent to Google in the `x-goog-api-key` header, never in the URL. Upstream errors
+  map to `rejected` / `rate-limited` / `upstream`; the upstream body is never forwarded.
+- The browser still runs the schema, id and numeric guards on every server result.
+
+### 3.2 Own key (optional override)
+
+- Shown in Settings under "Use my own key instead (optional)" when the site provides AI, or as
+  the main form when it does not.
 - Stored in memory; persisted to `sessionStorage` (this tab only) **only** if the user ticks
   "Remember for this tab". Never `localStorage`, cookies, IndexedDB or the URL.
 - Sent only to `https://generativelanguage.googleapis.com` by the official SDK (request
   header, not query string). CSP blocks every other destination.
 - Never logged; error messages are passed through `redactKey()`.
 - "Forget key" wipes memory and sessionStorage; closing the tab clears it.
-- In-app guidance: create a key restricted to the Gemini API, set a quota, and treat it
-  as personal.
 
-**Residual risk (stated plainly):** any script running in the page could read the key.
-This is mitigated, not eliminated, by the strict CSP, Trusted Types, zero third-party
-scripts and text-only rendering. Production deployments serving many users should move
-the call behind a server-side proxy holding a server key; that is out of scope for this
-frontend-only challenge build.
+**Residual risk (stated plainly):** a user's own key can be read by any script running in the
+page; this is mitigated, not eliminated, by the strict CSP, Trusted Types, zero third-party
+scripts and text-only rendering. The server key never reaches the page, but anyone who can
+reach the site can spend its quota within the limits above, so set the WAF rule and the
+Google quota before sharing the URL.
 
 ## 4. Input and output validation
 
@@ -86,7 +120,8 @@ frontend-only challenge build.
 
 No accounts, cookies, analytics or trackers. Nothing leaves the browser except: forecast
 requests (coordinates to Open-Meteo), geocoding queries, and — only with AI on — the
-data listed in `docs/AI_DESIGN.md §9`. "Clear my data" removes everything local.
+data listed in `docs/AI_DESIGN.md §9` (to this site's `/api/gemini/*` function, which forwards
+it to Google, or straight to Google with your own key). The function keeps nothing. "Clear my data" removes everything local.
 
 ## 6. Supply chain and CI
 
@@ -103,3 +138,6 @@ data listed in `docs/AI_DESIGN.md §9`. "Clear my data" removes everything local
 - [ ] Production build served with `_headers`: zero CSP/TT violations (Playwright).
 - [ ] securityheaders.com grade A+ for the deployed URL; Mozilla Observatory A+.
 - [ ] Key never visible in Network tab URLs, console, or error toasts (manual check).
+- [ ] `GEMINI_API_KEY` is an encrypted secret (Production + Preview); `GET /api/gemini/status`
+      shows `enabled: true` and no key; `grep -r` of `dist/` finds no key.
+- [ ] WAF rate-limiting rule on `/api/*` and Google Cloud quota + budget alert are in place.

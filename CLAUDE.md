@@ -20,8 +20,10 @@ Product spec: `docs/PRD.md`. Formulas: `docs/MODELS.md`. Architecture: `docs/ARC
    No static AQI datasets in `src/`. Fixtures and fetch stubs exist only under `tests/`.
 2. **Gemini never produces AQI, concentrations, doses or CO₂.** Code computes every number.
    AI output is schema-validated and passes the numeric guard (`docs/AI_DESIGN.md §5`).
-3. **No secrets in the repo, ever.** The Gemini key is user-supplied (BYOK), held in memory
-   by default, `sessionStorage` only on opt-in, never `localStorage`, never logged.
+3. **No secrets in the repo, ever.** The site's Gemini key is the Cloudflare secret
+   `GEMINI_API_KEY`, read only in Pages Functions, never sent to the browser or logged. A user's
+   own key (optional BYOK override) is held in memory by default, `sessionStorage` only on
+   opt-in, never `localStorage`, never logged.
 4. **Render text only.** No `dangerouslySetInnerHTML`, no Markdown/HTML rendering of AI text,
    no inline `style` attributes (CSP has no `'unsafe-inline'`).
 5. **Every number on screen is traceable**: source name + model/fetch timestamps visible;
@@ -54,9 +56,12 @@ src/ai        prompt builders, schemas, guards, orchestration; imports domain + 
 src/features  React UI per feature (hooks + views); imports any layer below
 src/ui        dumb shared components; imports nothing from features/ai/services
 src/app       shell, providers, error boundary, routing
+server/       Pages Functions helpers (origin, rate limit, Gemini REST); may import src/ai prompts,
+              schemas, sanitize, limits, models and domain types only — never UI or stores
+functions/    Pages Functions routes (/api/gemini/*); thin wrappers over server/
 ```
 
-A lower layer never imports a higher one. `domain` must stay 100 % deterministic: time is
+A lower layer never imports a higher one, and `src/` never imports `server/` or `functions/`. `domain` must stay 100 % deterministic: time is
 passed in as an argument (`now: Date`), never read.
 
 ## 5. Code-quality budgets (ESLint errors — see docs/CODE_QUALITY.md)
