@@ -17,6 +17,8 @@ export default defineConfig({
       'tests/unit/**/*.test.tsx',
     ],
     restoreMocks: true,
+    // Component tests render the whole app and load lazy chunks; give slow CI machines room.
+    testTimeout: 30_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}', 'server/**/*.ts', 'functions/**/*.ts'],

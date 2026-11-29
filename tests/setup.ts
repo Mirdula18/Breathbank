@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+// Lazy chunks (Home Air Lab, summary, AI layer) can take several seconds to transform under full-suite load.
+configure({ asyncUtilTimeout: 10_000 });
 
 // jsdom lacks the modal dialog API; emulate just enough for <dialog>.
 if (
