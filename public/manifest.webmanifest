@@ -1,0 +1,10 @@
+{
+  "name": "Breathbank",
+  "short_name": "Breathbank",
+  "description": "A daily ledger of the smog your household breathes in, with swaps that cut it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b6e99",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
