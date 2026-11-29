@@ -1,6 +1,6 @@
 import * as z from 'zod/mini';
 import { toJSONSchema } from 'zod/v4/core';
-import { ACTIVITY_KINDS, AGE_BANDS, MODES } from '@/domain/household/types';
+import { ACTIVITY_KINDS, AGE_BANDS, MODES } from '../../domain/household/types';
 
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const ref = z.string().check(z.minLength(1), z.maxLength(24));
