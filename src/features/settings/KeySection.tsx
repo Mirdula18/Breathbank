@@ -70,17 +70,43 @@ function KeyFormView({
   );
 }
 
-/** Bring-your-own-key form (SECURITY.md §3). */
+function OwnKeyDisclosure(props: {
+  readonly form: KeyForm;
+  readonly hasKey: boolean;
+}): JSX.Element {
+  return (
+    <details open={props.hasKey} className="rounded-lg border border-line p-3">
+      <summary className="flex min-h-11 cursor-pointer items-center font-medium">
+        {en.settings.ownKey}
+      </summary>
+      <div className="mt-2">
+        <KeyFormView form={props.form} hasKey={props.hasKey} />
+      </div>
+    </details>
+  );
+}
+
+/** The site's server key by default; bring-your-own-key as an optional override (SECURITY.md §3). */
 export function KeySection(): JSX.Element {
   const form = useKeyForm();
   const hasKey = useUiStore((s) => s.hasKey);
+  const serverAi = useUiStore((s) => s.serverAi);
   return (
     <section aria-labelledby="key-title" className="flex flex-col gap-3">
       <h3 id="key-title" className="font-semibold">
         {en.settings.keyTitle}
       </h3>
-      <p className="text-sm">{en.settings.keyIntro}</p>
-      <KeyFormView form={form} hasKey={hasKey} />
+      {serverAi ? (
+        <>
+          <p className="text-sm">{en.settings.serverAi}</p>
+          <OwnKeyDisclosure form={form} hasKey={hasKey} />
+        </>
+      ) : (
+        <>
+          <p className="text-sm">{en.settings.keyIntro}</p>
+          <KeyFormView form={form} hasKey={hasKey} />
+        </>
+      )}
       <p role="status" className="text-sm font-medium">
         {form.message}
       </p>

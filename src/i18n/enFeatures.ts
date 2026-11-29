@@ -129,6 +129,8 @@ export const enFeatures = {
     keyTitle: 'Gemini key (optional)',
     keyIntro:
       'Breathbank works fully without AI. With your own Gemini API key it can read a plain-language description of your day and write personalised explanations.',
+    serverAi: 'AI is provided by this site — the key is held securely on the server.',
+    ownKey: 'Use my own key instead (optional)',
     keyLabel: 'Your Gemini API key',
     keyHint:
       'Kept in this browser’s memory and sent only to Google. Use a key restricted to the Gemini API.',

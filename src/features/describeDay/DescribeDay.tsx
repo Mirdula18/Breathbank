@@ -4,6 +4,7 @@ import { useUiStore } from '@/stores/ui';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Field, INPUT_CLASS } from '@/ui/Field';
+import { useAiAuth } from '../ai/aiAuth';
 import { DraftPreview } from './DraftPreview';
 import { useDescribeDay, type DescribeDay as Model } from './useDescribeDay';
 
@@ -57,14 +58,14 @@ function NeedKey(): JSX.Element {
   );
 }
 
-/** Optional AI entry: describe the household's day in plain words (needs a Gemini key). */
+/** Optional AI entry: describe the household's day in plain words (needs the site's AI or the user's own Gemini key). */
 export function DescribeDay({ onAccepted }: { readonly onAccepted: () => void }): JSX.Element {
   const titleId = useId();
-  const hasKey = useUiStore((s) => s.hasKey);
+  const auth = useAiAuth();
   const d = useDescribeDay(onAccepted);
   return (
     <Card title={en.describe.title} titleId={titleId} level={3}>
-      {hasKey ? <DescribeForm d={d} /> : <NeedKey />}
+      {auth ? <DescribeForm d={d} /> : <NeedKey />}
       <div role="status" className="mt-3">
         {d.status === 'error' ? (
           <p className="text-sm font-medium text-danger">{en.describe.error}</p>

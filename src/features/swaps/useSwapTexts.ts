@@ -3,10 +3,9 @@ import type { ExplainText } from '@/ai/explainSwaps/guard';
 import type { Language } from '@/domain/templates/labels';
 import { swapText } from '@/domain/templates/swapText';
 import type { SwapText } from '@/domain/templates/swapTextEn';
-import { getKey } from '@/services/gemini/keyStore';
 import { useLocationStore } from '@/stores/location';
 import { useSettingsStore } from '@/stores/settings';
-import { useUiStore } from '@/stores/ui';
+import { useAiAuth } from '../ai/aiAuth';
 import { loadExplain } from '../ai/loadAi';
 import type { Plan } from '../plan/buildPlan';
 import { buildExplainContext } from './explainContext';
@@ -35,7 +34,7 @@ const merge = (templates: ReadonlyMap<string, SwapText>, ai: ExplainText | null)
     }),
   );
 
-/** Debounced, cancellable Gemini explanation for the current plan (only with a key). */
+/** Debounced, cancellable Gemini explanation for the current plan (own key or server key). */
 function useAiExplain(input: {
   readonly plan: Plan;
   readonly language: Language;
@@ -43,12 +42,11 @@ function useAiExplain(input: {
 }): AiState {
   const { plan, language, templates } = input;
   const model = useSettingsStore((s) => s.model);
-  const hasKey = useUiStore((s) => s.hasKey);
+  const auth = useAiAuth();
   const place = useLocationStore((s) => s.place?.name ?? '');
   const [ai, setAi] = useState<AiState>(OFF);
   useEffect(() => {
-    const key = getKey();
-    if (!hasKey || !key || plan.swaps.length === 0) {
+    if (!auth || plan.swaps.length === 0) {
       setAi(OFF);
       return;
     }
@@ -58,7 +56,7 @@ function useAiExplain(input: {
     const timer = setTimeout(() => {
       void loadExplain()
         .then(({ runExplainSwaps }) =>
-          runExplainSwaps({ apiKey: key, model, context, signal: controller.signal }),
+          runExplainSwaps({ auth, model, context, signal: controller.signal }),
         )
         .then((result) => {
           if (controller.signal.aborted) return;
@@ -73,11 +71,11 @@ function useAiExplain(input: {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [hasKey, plan, place, language, model, templates]);
+  }, [auth, plan, place, language, model, templates]);
   return ai;
 }
 
-/** Template text for every swap, upgraded with validated Gemini text when a key is set. */
+/** Template text for every swap, upgraded with validated Gemini text when AI is available. */
 export function useSwapTexts(plan: Plan): SwapTexts {
   const language = useSettingsStore((s) => s.language);
   const templates = useMemo(

@@ -7,6 +7,7 @@ import { AppShell } from '@/features/shell/AppShell';
 import { StartView } from '@/features/start/StartView';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Providers } from './Providers';
+import { ServerAiProbe } from './ServerAiProbe';
 
 /** Root component: shell, current view and settings dialog. */
 export function App(): JSX.Element {
@@ -16,6 +17,7 @@ export function App(): JSX.Element {
   }, [view]);
   return (
     <Providers>
+      <ServerAiProbe />
       <AppShell>
         <ErrorBoundary label={en.views[view]}>
           {view === 'start' ? <StartView /> : <PlanViews view={view} />}

@@ -15,6 +15,7 @@ export const resetStores = (): void => {
     day: 'today',
     announcement: '',
     hasKey: false,
+    serverAi: false,
     settingsOpen: false,
   });
 };

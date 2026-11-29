@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { RoutineDraft } from '@/ai/parseRoutine/guard';
 import { DESCRIPTION_MAX } from '@/ai/parseRoutine/limits';
-import { getKey } from '@/services/gemini/keyStore';
 import { useHouseholdStore } from '@/stores/household';
 import { useSettingsStore } from '@/stores/settings';
 import { useSwapStore } from '@/stores/swaps';
+import { useAiAuth } from '../ai/aiAuth';
 import { loadRoutine } from '../ai/loadAi';
 
 type DescribeStatus = 'idle' | 'working' | 'preview' | 'error';
@@ -25,6 +25,7 @@ export function useDescribeDay(onAccepted: () => void): DescribeDay {
   const [status, setStatus] = useState<DescribeStatus>('idle');
   const [draft, setDraft] = useState<RoutineDraft | null>(null);
   const model = useSettingsStore((s) => s.model);
+  const auth = useAiAuth();
   const home = useHouseholdStore((s) => s.home);
   const load = useHouseholdStore((s) => s.load);
   const clearSwaps = useSwapStore((s) => s.clear);
@@ -35,11 +36,10 @@ export function useDescribeDay(onAccepted: () => void): DescribeDay {
     draft,
     max: DESCRIPTION_MAX,
     submit: () => {
-      const key = getKey();
-      if (!key || text.trim() === '') return;
+      if (!auth || text.trim() === '') return;
       setStatus('working');
       void loadRoutine()
-        .then(({ runParseRoutine }) => runParseRoutine({ apiKey: key, model, description: text }))
+        .then(({ runParseRoutine }) => runParseRoutine({ auth, model, description: text }))
         .then((result) => {
           setDraft(result.ok ? result.value : null);
           setStatus(result.ok && result.value.members.length > 0 ? 'preview' : 'error');
