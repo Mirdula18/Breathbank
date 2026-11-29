@@ -1,5 +1,6 @@
 import * as z from 'zod/mini';
 import { toJSONSchema } from 'zod/v4/core';
+import { forModel } from '../shared/modelSchema';
 
 const text = (max: number) => z.string().check(z.maxLength(max));
 
@@ -11,5 +12,7 @@ export const ExplainResponseSchema = z.object({
     .check(z.maxLength(12)),
 });
 
-/** JSON Schema sent to Gemini as responseJsonSchema. */
-export const EXPLAIN_JSON_SCHEMA = toJSONSchema(ExplainResponseSchema, { target: 'draft-7' });
+/** JSON Schema sent to Gemini as responseJsonSchema (limits are enforced by Zod on the answer). */
+export const EXPLAIN_JSON_SCHEMA = forModel(
+  toJSONSchema(ExplainResponseSchema, { target: 'draft-7' }),
+);

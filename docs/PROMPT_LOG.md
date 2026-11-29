@@ -43,6 +43,15 @@ Eval: _record on first run_.
 Initial version: see `docs/AI_DESIGN.md §7.2`.
 Eval: _record on first run_.
 
+### explainSwaps v2 and parseRoutine v2 — 2026-11-29
+System instructions unchanged. The JSON Schema sent as `responseJsonSchema` no longer carries
+`maxItems`/`minItems`/`maxLength`/`minLength`/`pattern` (`ai/shared/modelSchema.ts`).
+Why: the first live run of "Describe your day" (`gemini-3.5-flash-lite`) failed with
+400 "The specified schema produces a constraint that has too many states for serving",
+caused by the 40-block array, string caps and the HH:MM regex. The model now gets structure,
+required fields and enums; the Zod schemas still enforce every limit on the answer, so
+nothing over-long or malformed reaches the UI. Live check: both tasks return 200 with valid JSON.
+
 ## C. What GenAI did vs what was built by hand
 
 | Area | GenAI (Claude Code / Gemini) | Human decisions & review |

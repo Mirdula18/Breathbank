@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { LruCache } from '@/ai/shared/cache';
 import { allowedNumbers, numbersIn, passesNumericGuard } from '@/ai/shared/numericGuard';
+import { EXPLAIN_JSON_SCHEMA } from '@/ai/explainSwaps/schema';
+import { ROUTINE_JSON_SCHEMA } from '@/ai/parseRoutine/schema';
+import { forModel } from '@/ai/shared/modelSchema';
 import { createRateLimiter } from '@/ai/shared/rateLimit';
 import { sanitize, stripTags } from '@/ai/shared/sanitize';
 
@@ -58,5 +61,36 @@ describe('rate limiter', () => {
   });
   it('uses the real clock by default', () => {
     expect(createRateLimiter(10).tryAcquire()).toBe(0);
+  });
+});
+
+describe('forModel (schema sent to Gemini)', () => {
+  it('drops size and pattern limits but keeps structure, required fields and enums', () => {
+    expect(
+      forModel({
+        $schema: 'x',
+        type: 'object',
+        required: ['a'],
+        properties: {
+          a: { type: 'array', maxItems: 40, minItems: 1, items: { type: 'string', maxLength: 6 } },
+          b: { type: 'string', pattern: '^x$', minLength: 1, enum: ['x'] },
+        },
+      }),
+    ).toEqual({
+      type: 'object',
+      required: ['a'],
+      properties: {
+        a: { type: 'array', items: { type: 'string' } },
+        b: { type: 'string', enum: ['x'] },
+      },
+    });
+  });
+
+  it('keeps both task schemas free of the limits Gemini refuses ("too many states")', () => {
+    for (const schema of [ROUTINE_JSON_SCHEMA, EXPLAIN_JSON_SCHEMA]) {
+      expect(JSON.stringify(schema)).not.toMatch(/maxItems|minItems|maxLength|minLength|pattern/);
+      expect(JSON.stringify(schema)).toContain('"required"');
+    }
+    expect(JSON.stringify(ROUTINE_JSON_SCHEMA)).toContain('senior_71_plus');
   });
 });

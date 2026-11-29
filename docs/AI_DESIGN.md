@@ -69,6 +69,11 @@ Two transports, one pipeline. `useAiAuth()` picks **own key > server key > none*
 
 ### 4.1 `parseRoutine`
 
+The Zod schemas below are the contract. The copy sent to Gemini as `responseJsonSchema` has
+`maxItems`, `minItems`, `maxLength`, `minLength` and `pattern` removed
+(`ai/shared/modelSchema.ts`): Gemini refuses schemas with that many limits ("too many states"),
+and Zod still enforces every limit on the answer.
+
 Response JSON schema (also mirrored as a Zod schema):
 ```json
 {
