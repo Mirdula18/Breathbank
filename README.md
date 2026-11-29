@@ -87,8 +87,10 @@ Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run 
 1. **Workers & Pages → Create → Pages → Connect to Git**, pick this repo.
    Build command `npm run build`, output directory `dist`.
 2. **Settings → Variables and Secrets** — add for **both Production and Preview**:
-   - `NODE_VERSION` = `22` (plain text)
    - `GEMINI_API_KEY` = your key, type **Secret** (encrypted)
+
+   Plain variables come from `wrangler.toml` (the dashboard only manages secrets for this
+   project), and the Node version comes from `.nvmrc`.
 
    Or from a terminal: `npx wrangler pages secret put GEMINI_API_KEY --project-name breathbank`
    (this sets Production; add the Preview copy in the dashboard). `GEMINI_MODEL` comes from
