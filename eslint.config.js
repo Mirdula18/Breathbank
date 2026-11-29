@@ -27,6 +27,12 @@ const LAYER_ZONES = [
     from: ['./src/features', './src/ai', './src/services', './src/stores', './src/app'],
   },
   { target: './src', from: './tests' },
+  // Browser code never imports server code; server code never imports UI or state.
+  { target: './src', from: ['./functions', './server'] },
+  {
+    target: ['./server', './functions'],
+    from: ['./src/features', './src/ui', './src/app', './src/stores', './tests'],
+  },
 ];
 
 export default defineConfig([

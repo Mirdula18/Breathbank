@@ -1,0 +1,8 @@
+# Cloudflare Pages project. Secrets (GEMINI_API_KEY) are never stored here:
+# add them in the dashboard or with `npx wrangler pages secret put GEMINI_API_KEY`.
+name = "breathbank"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"

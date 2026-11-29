@@ -2,7 +2,7 @@
   "threshold": 1,
   "minLines": 6,
   "minTokens": 60,
-  "path": ["src"],
+  "path": ["src", "server", "functions"],
   "ignore": ["**/*.test.*", "src/i18n/**"],
   "reporters": ["console"],
   "gitignore": true

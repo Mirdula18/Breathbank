@@ -19,7 +19,7 @@ export default defineConfig({
     restoreMocks: true,
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'server/**/*.ts', 'functions/**/*.ts'],
       exclude: ['src/main.tsx', 'src/**/*.d.ts', 'src/i18n/**'],
       reporter: ['text-summary', 'html', 'json-summary'],
       thresholds: {
