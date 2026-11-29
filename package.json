@@ -1,7 +1,7 @@
 {
   "name": "breathbank",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A daily ledger of the smog each household member breathes in, with swaps that cut it. Live data for India.",
   "license": "MIT",
   "type": "module",

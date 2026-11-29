@@ -5,6 +5,21 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-11-29
+
+### Added
+- Server-held Gemini key: Cloudflare Pages Functions `/api/gemini/status`, `/api/gemini/explain`
+  and `/api/gemini/routine`. AI works for every visitor without entering a key.
+- The proxy validates input (`ExplainContextSchema`, sanitised descriptions), builds prompts and
+  schemas itself, checks the origin, rate-limits per IP, caps bodies at 8 KB and never returns the key.
+- `wrangler.toml`, `.dev.vars.example` and `npm run dev:api` for local testing with functions.
+
+### Changed
+- Key priority is now: your own key (Settings) > the site's key > built-in templates.
+- Settings show "AI is provided by this site" with the own-key form under an optional disclosure.
+- `runTask` takes a transport-agnostic `call(signal)`; the AI cache key includes the auth mode.
+- The browser still runs every schema, id and numeric guard on server results.
+
 ## [0.1.0] — 2026-11-29
 
 ### Added
