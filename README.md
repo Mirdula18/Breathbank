@@ -1,0 +1,109 @@
+# Breathbank
+
+**Spend your air wisely.** Breathbank keeps a daily ledger of the smog each person in your
+household breathes in — worked out from the **live** hourly air-quality forecast for
+anywhere in India — and shows the swaps that cut it: when to go out, how to commute, when
+to open the windows, when to run the purifier. Every swap shows **dose saved** and
+**CO₂ saved**, and why.
+
+> Built for **Prompt Wars Virtual — Challenge 6: Urban Air Quality Assistant**.
+
+- **Live app:** {{LIVE_URL}}
+- **Demo video:** {{VIDEO_URL}}
+- **Evaluator scenarios (one click each):** [`docs/TEST_SCENARIOS.md`](docs/TEST_SCENARIOS.md)
+
+[![CI](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml)
+
+## Why a ledger?
+
+An AQI number tells you how dirty the air is. It doesn't tell you what a choice is worth.
+Breathbank works out **inhaled dose** — concentration × breathing rate × time, per person —
+and compares it with a **WHO-day**: what that person would breathe in over the same day if
+the air met the WHO 24-hour guideline (15 µg/m³). "Aarav: 6.2× WHO-day" is something a
+parent can act on.
+
+## Challenge requirements → features
+
+| Requirement | Breathbank |
+|---|---|
+| Live outdoor air quality from a free public API | Open-Meteo Air Quality + Weather, fetched at runtime |
+| No mock or AI-generated AQI | CPCB AQI computed in code from live concentrations; AI never outputs numbers |
+| Source and timestamp visible | Source, forecast hour (IST) and fetch time on every screen |
+| Low-emission daily routines | Time-shift, departure-shift, mode-shift, carpool and errand-batching swaps |
+| Indoor air guidance | Home Air Lab (hour-by-hour indoor PM2.5), window and purifier schedules, sizing check |
+| Why + impact for every action | Every swap: reason with live numbers, Δdose (µg, %), ΔCO₂ (kg), source |
+| Personalised | Household members, ages, sensitivities, routines, home, feasible commute modes |
+| Personas | Parent, senior, commuter, student sample households |
+| Pan-India | Search any Indian place, use GPS, or pick from 8 regional cities |
+| Desktop and mobile | Responsive from 320 px; tested on desktop and mobile viewports |
+
+## How it works
+
+```
+Location ─► Open-Meteo (live) ─► CPCB AQI · hourly PM2.5
+                                    │
+Household + day + home ─────────────┼─► dose per person (EPA inhalation rates)
+                                    ├─► Home Air model (indoor PM2.5 by hour)
+                                    └─► swap engine ─► Δdose, ΔCO₂ ─► ranked swaps
+                                                          │
+                     optional Gemini (your key) ──────────┴─► plain-language "why" (EN / हिन्दी)
+```
+
+**Code computes, Gemini words.** Every number comes from a live API response or a pure,
+unit-tested function. Gemini only (1) turns "describe your day" text into a draft routine
+you confirm, and (2) explains swaps using numbers it is given — a guard rejects any number
+it didn't receive. Without a key, the whole app works with built-in explanations.
+
+Details: [Architecture](docs/ARCHITECTURE.md) · [Models & formulas](docs/MODELS.md) ·
+[AI design](docs/AI_DESIGN.md) · [Data sources](docs/DATA_SOURCES.md)
+
+## Run locally
+
+```bash
+git clone https://github.com/{{GITHUB_REPO}}.git
+cd breathbank
+npm ci
+npm run dev          # http://localhost:5173
+```
+No environment variables or API keys are needed. To try AI features, open
+**Settings → Gemini key** and paste your own key (kept in memory for this tab only).
+
+Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run e2e`.
+
+## Quality
+
+- **Code quality:** strict TypeScript; lint budgets as errors (complexity ≤ 8, functions ≤ 50
+  lines, files ≤ 200 lines); layered architecture enforced by lint. [Details](docs/CODE_QUALITY.md)
+- **Security:** no secrets in the repo; strict CSP with no `unsafe-inline` and Trusted Types;
+  bring-your-own-key held in memory; validated inputs and AI outputs. [SECURITY.md](SECURITY.md)
+- **Testing:** 209 unit, property and component tests (99.6 % line coverage; 100 % in the
+  domain layer) plus Playwright journeys on desktop and mobile with axe and CSP checks.
+  [Testing](docs/TESTING.md)
+- **Accessibility:** WCAG 2.2 AA; axe-clean on every screen; full keyboard; tables behind
+  every chart. [Accessibility](docs/ACCESSIBILITY.md)
+- **Efficiency:** no UI/chart/icon libraries; the AI layer and SDK load only when a key is
+  used; initial JS 117.65 KB gzip, CSS 4.9 KB.
+
+## Data sources and attribution
+
+Weather and air-quality data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), based
+on Copernicus Atmosphere Monitoring Service (CAMS) forecasts. Values are **model estimates**
+(~45 km grid), not monitoring-station readings. Place names: GeoNames.
+Inhalation rates: US EPA Exposure Factors Handbook (2011), Table 6-2. Health guidance: CPCB,
+MoHFW/NCDC 2024 advisory, WHO 2021. Emission factors: India GHG Program (2015).
+
+## How GenAI was used
+
+- **Building:** developed with Claude Code from the specs in `docs/` (prompt-driven development).
+  Build prompts and runtime prompt versions: [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md).
+- **Runtime:** Gemini (`gemini-3.5-flash-lite` by default) for routine parsing and
+  explanations, under schema validation and a numeric guard.
+
+## Disclaimer
+
+Breathbank gives general wellbeing information, not medical advice. If anyone has trouble
+breathing, chest pain or other worrying symptoms, contact a doctor or emergency services.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
