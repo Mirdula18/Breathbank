@@ -1,0 +1,71 @@
+// UI copy (English): shell, start, location and air.
+export const enCore = {
+  app: {
+    name: 'Breathbank',
+    tagline: 'Spend your air wisely',
+    skip: 'Skip to main content',
+    nav: 'Main',
+    disclaimer:
+      'General wellbeing information, not medical advice. If anyone has trouble breathing or chest pain, contact a doctor or emergency services.',
+  },
+  views: {
+    start: 'Start',
+    ledger: 'Ledger',
+    swaps: 'Swaps',
+    home: 'Home Air Lab',
+    summary: 'My day',
+  },
+  start: {
+    title: 'Plan your household’s day around cleaner air',
+    intro:
+      'Pick a place in India, then describe your household. Breathbank works out how much PM2.5 each person breathes in today, from live forecast data, and which changes cut it the most.',
+    samplesTitle: 'Try a sample household',
+    samplesHint: 'Each sample loads a household and its city. Air data is always fetched live.',
+    buildTitle: 'Or build your own',
+    build: 'Build my household',
+    edit: 'Edit household',
+    continue: 'See my ledger',
+    needPlace: 'Choose a place first.',
+  },
+  location: {
+    title: 'Where are you?',
+    search: 'Search a city, town or district in India',
+    searching: 'Searching…',
+    noResults: 'No places found in India for that search.',
+    searchError: 'Place search is unavailable right now. Try a quick pick.',
+    useMine: 'Use my location',
+    locating: 'Finding you…',
+    denied: 'Location permission was denied. Search for your place instead.',
+    unavailable: 'Your location could not be found. Search for your place instead.',
+    outside: 'Breathbank currently supports locations in India.',
+    current: 'Current location',
+    quickPicks: 'Quick picks',
+    selected: 'Selected place',
+  },
+  air: {
+    title: 'Air right now',
+    aqiLabel: 'AQI (CPCB method, estimated)',
+    notComputable: 'AQI not computable (CPCB rule needs 3 pollutants incl. PM2.5 or PM10).',
+    dominant: 'Main pollutant',
+    pm25Now: 'PM2.5 this hour',
+    usAqi: 'US AQI (reference)',
+    hourly: 'Indicative hourly index — CPCB AQI is a 24-hour average',
+    stillAir: 'Still air near the ground until',
+    loading: 'Fetching live air-quality data…',
+    error: 'Live air-quality data could not be loaded.',
+    retry: 'Try again',
+    stale: 'Data may be out of date — last successful update',
+    showTable: 'Show hourly values as a table',
+  },
+  source: {
+    line: 'Source: CAMS global forecast via Open-Meteo',
+    forecastFor: 'Forecast hour',
+    fetched: 'Fetched',
+    honesty:
+      'Estimated from the CAMS atmospheric model (~45 km grid) via Open-Meteo. Official station AQI may differ — check CPCB for your nearest station.',
+    cpcbLink: 'CPCB station data',
+    attribution:
+      'Weather and air-quality data by Open-Meteo.com (CC BY 4.0), based on Copernicus Atmosphere Monitoring Service information. Place names: GeoNames.',
+  },
+  day: { label: 'Day', today: 'Today', tomorrow: 'Tomorrow' },
+} as const;

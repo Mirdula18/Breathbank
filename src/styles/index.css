@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/* Design tokens — contrast ratios documented in docs/ACCESSIBILITY.md §2. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7f9;
+  --surface-2: #e9edf1;
+  --ink: #1a1d21;
+  --ink-muted: #4a5260;
+  --line: #c9d0d8;
+  --accent: #0b6e99;
+  --accent-ink: #ffffff;
+  --danger: #a4161a;
+  --ok: #1e7b34;
+  --place-home: #4a6fa5;
+  --place-indoor: #7d5ba6;
+  --place-outdoor: #c2571a;
+  --place-transit: #2f7d6d;
+  --chart-outdoor: #c2571a;
+  --chart-indoor: #0b6e99;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --surface: #1a1f25;
+    --surface-2: #242a31;
+    --ink: #e8eaed;
+    --ink-muted: #a9b0bb;
+    --line: #3a424c;
+    --accent: #6cc4ea;
+    --accent-ink: #0b1a22;
+    --danger: #ff8a80;
+    --ok: #7fd48f;
+    --place-home: #8fb0e0;
+    --place-indoor: #c3a6e8;
+    --place-outdoor: #f0a070;
+    --place-transit: #7fd1bf;
+    --chart-outdoor: #f0a070;
+    --chart-indoor: #6cc4ea;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-place-home: var(--place-home);
+  --color-place-indoor: var(--place-indoor);
+  --color-place-outdoor: var(--place-outdoor);
+  --color-place-transit: var(--place-transit);
+  --color-chart-outdoor: var(--chart-outdoor);
+  --color-chart-indoor: var(--chart-indoor);
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* AQI band badges: text ≥ 4.5:1 on badge; border in text colour for 3:1 against the page. */
+@theme {
+  --color-band-good: #1e7b34;
+  --color-band-good-ink: #ffffff;
+  --color-band-satisfactory: #9acd5a;
+  --color-band-satisfactory-ink: #14210a;
+  --color-band-moderate: #f2d13a;
+  --color-band-moderate-ink: #2a2200;
+  --color-band-poor: #f08a24;
+  --color-band-poor-ink: #2a1400;
+  --color-band-verypoor: #c62828;
+  --color-band-verypoor-ink: #ffffff;
+  --color-band-severe: #7a1630;
+  --color-band-severe-ink: #ffffff;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
