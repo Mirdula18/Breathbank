@@ -3,13 +3,16 @@ import type { RoutineDraft } from '@/ai/parseRoutine/guard';
 import type * as RoutineRunModule from '@/ai/parseRoutine/run';
 import type { Member } from '@/domain/household/types';
 
-// The AI layer (prompts, JSON schemas, guards) is only downloaded when a Gemini key is used.
+// The AI layer (prompts, JSON schemas, guards) is only downloaded when AI (site or own key) is used.
 
 type ExplainModule = typeof ExplainRun;
 type RoutineRun = (typeof RoutineRunModule)['runParseRoutine'];
 
-/** Lazily loads the swap-explanation task. */
-export const loadExplain = (): Promise<ExplainModule> => import('@/ai/explainSwaps/run');
+let explainModule: Promise<ExplainModule> | null = null;
+
+/** Lazily loads the swap-explanation task (once). */
+export const loadExplain = (): Promise<ExplainModule> =>
+  (explainModule ??= import('@/ai/explainSwaps/run'));
 
 /** Lazily loads the routine-parsing task and its converter. */
 export const loadRoutine = async (): Promise<{
@@ -23,9 +26,9 @@ export const loadRoutine = async (): Promise<{
   return { runParseRoutine: run.runParseRoutine, draftToMembers: convert.draftToMembers };
 };
 
-/** Clears cached AI explanations (after the key changes). */
+/** Clears cached AI explanations (after the key changes). Never downloads the AI chunk just to reset it. */
 export const resetAi = (): void => {
-  void loadExplain().then((m) => {
+  void explainModule?.then((m) => {
     m.resetExplainState();
   });
 };
