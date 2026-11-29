@@ -14,7 +14,7 @@ const { stubOpenMeteo } = await import('../helpers/liveFixtures');
 const { expectNoAxeViolations, setup } = await import('../helpers/render');
 const { resetStores } = await import('../helpers/stores');
 
-const KEY = 'AIzaSyA1234567890abcdefghijklmnopqrstuv';
+const KEY = 'test-only-fake-gemini-key-0000000000';
 
 beforeEach(() => {
   resetStores();

@@ -4,5 +4,5 @@ title = "Breathbank gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Test-only fake key used in unit tests"
-regexes = ['''AIzaSyA1234567890abcdefghijklmnopqrstuv''']
+description = "Test-only fake key used in unit tests (deliberately not shaped like a Google key)"
+regexes = ['''test-only-fake-gemini-key-0+''']

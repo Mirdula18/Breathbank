@@ -68,7 +68,7 @@ describe('generateJson', () => {
 });
 
 describe('key store', () => {
-  const key = 'AIzaSyA1234567890abcdefghijklmnopqrstuv';
+  const key = 'test-only-fake-gemini-key-0000000000';
 
   it('checks the key format', () => {
     expect(keys.looksLikeKey(key)).toBe(true);
