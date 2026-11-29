@@ -11,7 +11,7 @@ const { useUiStore } = await import('@/stores/ui');
 const { setKey, getKey, clearKey } = await import('@/services/gemini/keyStore');
 const { resetExplainState } = await import('@/ai/explainSwaps/run');
 const { stubOpenMeteo } = await import('../helpers/liveFixtures');
-const { setup } = await import('../helpers/render');
+const { expectNoAxeViolations, setup } = await import('../helpers/render');
 const { resetStores } = await import('../helpers/stores');
 
 const KEY = 'AIzaSyA1234567890abcdefghijklmnopqrstuv';
@@ -133,5 +133,64 @@ describe('AI explanations on swaps', () => {
     expect(
       await screen.findByText(/AI explanations are unavailable/, {}, { timeout: 4000 }),
     ).toBeInTheDocument();
+  });
+});
+
+describe('AI provided by the site (server-held key)', () => {
+  const explain = {
+    headline: 'The site key wrote this for your household.',
+    members: [],
+    swaps: [],
+  };
+
+  it('explains swaps and reads days with no key entered', async () => {
+    stubOpenMeteo({ serverAi: { explain } });
+    const { user } = setup(<App />);
+    await waitFor(() => {
+      expect(useUiStore.getState().serverAi).toBe(true);
+    });
+    expect(screen.getByLabelText(/in your own words/)).toBeInTheDocument();
+    expect(screen.queryByText(/Add your Gemini key in Settings/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Sharma family/ }));
+    await user.click(await screen.findByRole('button', { name: 'Swaps' }));
+    expect(await screen.findByText(explain.headline, {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByText(/Explanations by Gemini/)).toBeInTheDocument();
+    expect(generateJson).not.toHaveBeenCalled();
+    expect(getKey()).toBeNull();
+  });
+
+  it('says AI comes from the site and offers the own-key form as an option', async () => {
+    stubOpenMeteo({ serverAi: { explain } });
+    const { user } = setup(<App />);
+    await waitFor(() => {
+      expect(useUiStore.getState().serverAi).toBe(true);
+    });
+    await user.click(screen.getAllByRole('button', { name: 'Settings' })[0]!);
+    const dialog = screen.getByRole('dialog', { name: 'Settings' });
+    expect(
+      screen.getByText('AI is provided by this site — the key is held securely on the server.'),
+    ).toBeInTheDocument();
+    const disclosure = screen.getByText('Use my own key instead (optional)');
+    expect(screen.getByLabelText('Your Gemini API key')).not.toBeVisible();
+    await user.click(disclosure);
+    expect(screen.getByLabelText('Your Gemini API key')).toBeVisible();
+    await expectNoAxeViolations(dialog);
+  });
+
+  it('prefers the user’s own key over the site key', async () => {
+    setKey(KEY, false);
+    useUiStore.getState().refreshKey();
+    generateJson.mockResolvedValue({
+      ok: true,
+      value: { headline: 'Your own key wrote this.', members: [], swaps: [] },
+    });
+    stubOpenMeteo({ serverAi: { explain } });
+    const { user } = setup(<App />);
+    await user.click(screen.getByRole('button', { name: /Sharma family/ }));
+    await user.click(await screen.findByRole('button', { name: 'Swaps' }));
+    expect(
+      await screen.findByText('Your own key wrote this.', {}, { timeout: 4000 }),
+    ).toBeInTheDocument();
+    expect(generateJson).toHaveBeenCalled();
   });
 });

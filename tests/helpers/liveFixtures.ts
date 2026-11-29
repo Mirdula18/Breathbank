@@ -20,6 +20,8 @@ export const retime = <T extends { hourly: { time: string[] } }>(body: T, now = 
 interface StubOptions {
   readonly failAir?: boolean;
   readonly clean?: boolean;
+  /** Serve the Pages Functions as if the site held a key; `explain` is the proxied result. */
+  readonly serverAi?: { readonly explain: unknown };
 }
 
 const airResponse = (options: StubOptions): Response => {
@@ -27,11 +29,20 @@ const airResponse = (options: StubOptions): Response => {
   return jsonResponse(retime(options.clean ? clean : aq));
 };
 
+/** Same-origin /api/gemini/* routes: 404 unless server AI is switched on for the test. */
+const apiResponse = (url: string, options: StubOptions): Response => {
+  if (!options.serverAi) return jsonResponse({}, 404);
+  return url.endsWith('/status')
+    ? jsonResponse({ enabled: true, model: 'gemini-3.5-flash-lite' })
+    : jsonResponse({ result: options.serverAi.explain });
+};
+
 /** Stubs Open-Meteo endpoints with fixtures (tests only — runtime always calls the live API). */
 export const stubOpenMeteo = (
   options: StubOptions = {},
 ): Mock<(input: RequestInfo | URL) => Promise<Response>> =>
   stubFetch((url) => {
+    if (url.startsWith('/api/')) return apiResponse(url, options);
     const host = new URL(url).host;
     if (host.startsWith('air-quality')) return airResponse(options);
     if (host.startsWith('geocoding')) return jsonResponse(geo);
