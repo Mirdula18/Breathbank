@@ -3,6 +3,7 @@ import type { ModelId } from '@/services/gemini/models';
 import { LruCache } from '../shared/cache';
 import { createRateLimiter } from '../shared/rateLimit';
 import { runTask, type TaskError } from '../shared/runTask';
+import { makeCall, type AiAuth } from '../shared/transport';
 import { guardExplain, type ExplainText } from './guard';
 import {
   cleanContext,
@@ -19,9 +20,9 @@ const MIN_INTERVAL_MS = 20_000;
 const cache = new LruCache<ExplainText>(CACHE_SIZE);
 const limiter = createRateLimiter(MIN_INTERVAL_MS);
 
-/** Asks Gemini to explain the computed swaps; every field is validated before use. */
+/** Asks Gemini (own key or server key) to explain the computed swaps; every field is validated here. */
 export const runExplainSwaps = (input: {
-  readonly apiKey: string;
+  readonly auth: AiAuth;
   readonly model: ModelId;
   readonly context: ExplainContext;
   readonly signal?: AbortSignal;
@@ -29,12 +30,13 @@ export const runExplainSwaps = (input: {
   const context = cleanContext(input.context);
   const user = explainUserMessage(context);
   return runTask({
-    apiKey: input.apiKey,
-    model: input.model,
-    system: EXPLAIN_SYSTEM,
-    user,
-    jsonSchema: EXPLAIN_JSON_SCHEMA,
-    cacheKey: `${String(PROMPT_VERSION)}|${input.model}|${user}`,
+    call: makeCall({
+      auth: input.auth,
+      model: input.model,
+      prompt: { system: EXPLAIN_SYSTEM, user, jsonSchema: EXPLAIN_JSON_SCHEMA },
+      proxy: { task: 'explain', body: { context } },
+    }),
+    cacheKey: `${String(PROMPT_VERSION)}|${input.auth.mode}|${input.model}|${user}`,
     cache,
     limiter,
     guard: (raw) => guardExplain(raw, context),

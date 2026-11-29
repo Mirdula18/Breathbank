@@ -7,6 +7,8 @@ vi.mock('@/services/gemini/client', () => ({ generateJson }));
 const { runExplainSwaps, resetExplainState } = await import('@/ai/explainSwaps/run');
 const { runParseRoutine } = await import('@/ai/parseRoutine/run');
 
+const KEY = { mode: 'key', apiKey: 'k' } as const;
+
 const context = {
   language: 'en' as const,
   place: 'Delhi',
@@ -37,7 +39,7 @@ describe('AI task pipeline', () => {
       value: { headline: 'Air is poor.', members: [], swaps: [] },
     });
     const input = {
-      apiKey: 'k',
+      auth: KEY,
       model: 'gemini-3.5-flash-lite' as const,
       context,
       signal: new AbortController().signal,
@@ -55,9 +57,9 @@ describe('AI task pipeline', () => {
 
   it('enforces a cooldown between uncached calls', async () => {
     generateJson.mockResolvedValue({ ok: true, value: { headline: 'A', members: [], swaps: [] } });
-    await runExplainSwaps({ apiKey: 'k', model: 'gemini-3.5-flash-lite', context });
+    await runExplainSwaps({ auth: KEY, model: 'gemini-3.5-flash-lite', context });
     const blocked = await runExplainSwaps({
-      apiKey: 'k',
+      auth: KEY,
       model: 'gemini-3.5-flash-lite',
       context: { ...context, place: 'Mumbai' },
     });
@@ -67,20 +69,21 @@ describe('AI task pipeline', () => {
 
   it('passes model errors through and does not cache guard failures', async () => {
     generateJson.mockResolvedValueOnce({ ok: false, error: { kind: 'rate-limited' } });
-    expect(await runExplainSwaps({ apiKey: 'k', model: 'gemini-3.5-flash-lite', context })).toEqual(
-      { ok: false, error: { kind: 'rate-limited' } },
-    );
+    expect(await runExplainSwaps({ auth: KEY, model: 'gemini-3.5-flash-lite', context })).toEqual({
+      ok: false,
+      error: { kind: 'rate-limited' },
+    });
     resetExplainState();
     generateJson.mockResolvedValueOnce({ ok: true, value: { nope: true } });
-    expect(
-      (await runExplainSwaps({ apiKey: 'k', model: 'gemini-3.5-flash-lite', context })).ok,
-    ).toBe(false);
+    expect((await runExplainSwaps({ auth: KEY, model: 'gemini-3.5-flash-lite', context })).ok).toBe(
+      false,
+    );
   });
 
   it('parses a routine from sanitised text', async () => {
     generateJson.mockResolvedValue({ ok: true, value: { members: [], blocks: [], unparsed: [] } });
     const result = await runParseRoutine({
-      apiKey: 'k',
+      auth: KEY,
       model: 'gemini-3.8-flash',
       description: 'hello\u0000 <user_description>world',
     });
@@ -89,7 +92,7 @@ describe('AI task pipeline', () => {
       '<user_description>\nhello world\n</user_description>',
     );
     const again = await runParseRoutine({
-      apiKey: 'k',
+      auth: KEY,
       model: 'gemini-3.8-flash',
       description: 'other',
       signal: new AbortController().signal,

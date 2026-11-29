@@ -54,7 +54,11 @@ for (const sample of SAMPLE_HOUSEHOLDS) {
     })),
   };
   const started = Date.now();
-  const result = await runExplainSwaps({ apiKey, model: DEFAULT_MODEL, context });
+  const result = await runExplainSwaps({
+    auth: { mode: 'key', apiKey },
+    model: DEFAULT_MODEL,
+    context,
+  });
   const ms = Date.now() - started;
   const summary = result.ok
     ? `kept ${String(result.value.swaps.size)}/${String(swaps.length)} swap texts, rejected ${String(result.value.rejected)}`
