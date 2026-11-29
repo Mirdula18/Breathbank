@@ -31,6 +31,9 @@ Product spec: `docs/PRD.md`. Formulas: `docs/MODELS.md`. Architecture: `docs/ARC
    `@ts-ignore`, `@ts-expect-error` or `any`. If a rule blocks you, refactor.
 8. **No placeholders** (`TODO`, `FIXME`, `TBD`, `{{…}}`, "coming soon") in committed code.
    Submission tokens in README are replaced in Phase 6 and gated by `npm run check:release`.
+9. Commit messages and PR descriptions must NOT contain 'Co-Authored-By' trailers,
+   'Generated with Claude Code', or any other AI attribution. Write plain Conventional
+   Commit messages only.
 
 ## 3. Stack
 
