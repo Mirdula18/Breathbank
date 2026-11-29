@@ -21,6 +21,8 @@ if (
 
 afterEach(() => {
   cleanup();
+  // Server tests run in the node environment, which has no Web Storage.
+  if (typeof localStorage === 'undefined') return;
   localStorage.clear();
   sessionStorage.clear();
 });
