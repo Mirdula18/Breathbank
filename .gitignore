@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+blob-report
+reports
+.stryker-tmp
+.wrangler
+.env
+.env.*
+!.env.example
+.dev.vars
+*.log
+.DS_Store

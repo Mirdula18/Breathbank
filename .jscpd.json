@@ -1,0 +1,9 @@
+{
+  "threshold": 1,
+  "minLines": 6,
+  "minTokens": 60,
+  "path": ["src"],
+  "ignore": ["**/*.test.*", "src/i18n/**"],
+  "reporters": ["console"],
+  "gitignore": true
+}
