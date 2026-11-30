@@ -11,7 +11,7 @@ const text = (max: number) => z.string().check(z.maxLength(max));
 const amount = z.number().check(z.gte(-NUMBER_LIMIT), z.lte(NUMBER_LIMIT));
 const hourLabel = text(5);
 
-// Validates an ExplainContext sent by the browser to the server-side proxy.
+// Validates an ExplainContext sent by the browser to the server-side proxy (AI_DESIGN §4.2).
 const ExplainContextSchema = z.object({
   language: z.enum(['en', 'hi']),
   place: text(120),

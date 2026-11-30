@@ -1,6 +1,6 @@
 import { stripTags, sanitize } from '../shared/sanitize';
 
-// Swap-explanation prompt. Bump PROMPT_VERSION on any change (it is part of the cache key).
+// Source: docs/AI_DESIGN.md §7.1. Bump PROMPT_VERSION and log in docs/PROMPT_LOG.md on any change.
 export const PROMPT_VERSION = 2;
 
 export const EXPLAIN_SYSTEM = `You explain air-pollution choices to a household in India.

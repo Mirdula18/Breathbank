@@ -4,7 +4,7 @@ import { inhalationRate } from './inhalationRates';
 import { concentrationFor, type Environment } from './microenvironment';
 import { hourShares } from './slots';
 
-// Source: WHO Global Air Quality Guidelines (2021), 24-h PM2.5 guideline in µg/m³.
+// Source: docs/MODELS.md §5. WHO 2021 24-h PM2.5 guideline.
 export const WHO_24H_PM25 = 15;
 
 export interface BlockDose {

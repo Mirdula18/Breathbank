@@ -12,7 +12,7 @@ import type {
   SwapImpact,
 } from './types';
 
-// Ranking score weights.
+// Source: docs/MODELS.md §7 (ranking score).
 const SENSITIVE_WEIGHT = 1.5;
 const CO2_WEIGHT = 0.05;
 const EFFORT_FACTOR: Readonly<Record<Effort, number>> = { easy: 1, some: 0.85, hard: 0.7 };

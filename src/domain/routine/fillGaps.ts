@@ -2,7 +2,7 @@ import type { Block } from '../household/types';
 import { at } from '../shared/arrays';
 import { MINUTES_PER_DAY } from '../shared/time';
 
-// Gaps are "home, sedentary"; 22:00–06:00 defaults to sleep.
+// Source: docs/PRD.md US-2 AC2 — gaps are "home, sedentary"; 22:00–06:00 defaults to sleep.
 const SLEEP_UNTIL = 6 * 60;
 const SLEEP_FROM = 22 * 60;
 const CUTS = [SLEEP_UNTIL, SLEEP_FROM];

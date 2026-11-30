@@ -1,6 +1,6 @@
 import type { WindowState } from '../household/types';
 
-// Typical values for a single-zone mass-balance model of indoor PM2.5.
+// Source: docs/MODELS.md §6. Typical single-zone values; see MODELS §10 verification log.
 
 /** Fraction of outdoor PM2.5 that survives entry through the building shell. */
 export const PENETRATION = 0.8;

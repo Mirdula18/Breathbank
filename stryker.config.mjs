@@ -1,4 +1,4 @@
-// Stryker mutation testing for the pure domain layer.
+// Stryker mutation testing for the pure domain layer (docs/TESTING.md §1).
 const config = {
   testRunner: 'vitest',
   mutate: ['src/domain/**/*.ts'],

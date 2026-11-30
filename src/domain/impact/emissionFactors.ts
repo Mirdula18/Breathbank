@@ -1,6 +1,7 @@
 import type { Mode } from '../household/types';
 
-// Sources: vehicle-km factors from the India GHG Program (WRI India, TERI, CII), India Specific Road
+// Source: docs/MODELS.md §9.
+// Vehicle-km factors: India GHG Program (WRI India, TERI, CII), India Specific Road
 // Transport Emission Factors (2015). Passenger-km factors for bus and metro: TERI,
 // "Per passenger emission in Delhi — different modes" (metro incl. renewables).
 

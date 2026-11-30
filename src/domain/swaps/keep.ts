@@ -1,6 +1,6 @@
 import type { Swap, SwapKind } from './types';
 
-// Thresholds below which a swap is not worth showing.
+// Source: docs/MODELS.md §7 ("Kept if" column).
 const MIN_BLOCK_SHARE = 0.1;
 const MIN_INDOOR_SHARE = 0.2;
 const MIN_DOSE_UG = 5;

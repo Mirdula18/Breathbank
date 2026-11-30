@@ -5,22 +5,6 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
 
 ## [Unreleased]
 
-### Added
-- GitHub Actions: `ci.yml` (full check, placeholder scan, `npm audit`, Playwright on Chromium
-  desktop + mobile, gitleaks over the full history) and `codeql.yml`; Dependabot for npm and
-  Actions. Every Action is pinned by commit SHA.
-
-### Changed
-- Project docs (`docs/`) are kept locally and no longer published; README and code comments
-  stand on their own and cite external sources directly.
-
-### Fixed
-- README: live app and repository links, CI and CodeQL badges, current test and bundle figures.
-- `security.txt` points to this repository.
-- Prompt delimiters: `stripTags` repeats until no tag remains, so nested input such as
-  `<<user_text>user_text>` cannot rebuild a delimiter (found by CodeQL).
-- Settings: the "use my own key" disclosure shows its expand marker like the other disclosures.
-
 ## [0.2.0] — 2026-11-29
 
 ### Added
@@ -46,8 +30,8 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
 - Swap engine (time, departure, mode, carpool, errands, indoors, windows, purifier) with dose and CO₂ impact.
 - Seven sample households; household editor; Gemini "describe your day" and explanations (BYOK, guarded).
 - Summary with copy, share, .ics export and print.
-- Strict CSP with Trusted Types.
+- Strict CSP with Trusted Types; CI, CodeQL and Dependabot.
 
 ### Added
-- Project specification (kept outside the repository): product, architecture, data sources,
-  models, AI design, testing, accessibility and test scenarios.
+- Project specification: PRD, architecture, data sources, models, AI design, security,
+  testing, accessibility, test scenarios and phased build plan.

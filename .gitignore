@@ -13,6 +13,3 @@ reports
 .dev.vars
 *.log
 .DS_Store
-
-# Project docs are kept locally, not published
-docs/

@@ -29,7 +29,7 @@ const keepValid = (
   return { kept, rejected: items.length - kept.size };
 };
 
-/** Schema check, id checks and the numeric guard. */
+/** Schema check, id checks and the numeric guard (AI_DESIGN §5.3). */
 export const guardExplain = (
   raw: unknown,
   ctx: ExplainContext,

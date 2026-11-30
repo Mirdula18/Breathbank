@@ -1,4 +1,4 @@
-// Core household, routine and home types.
+// Core household, routine and home types. Source: docs/PRD.md §6 US-2, docs/MODELS.md §3–§6.
 
 export const AGE_BANDS = [
   'infant',

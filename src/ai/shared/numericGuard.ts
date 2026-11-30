@@ -1,4 +1,4 @@
-// Numeric guard: AI text may only contain numbers it was given.
+// Source: docs/AI_DESIGN.md §5.1 — AI text may only contain numbers it was given.
 const DEVANAGARI_DIGITS = '०१२३४५६७८९';
 
 /** Numbers every explanation may use: PM2.5, PM10, WHO 15, 24 h, N95/N99. */

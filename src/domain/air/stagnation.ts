@@ -1,4 +1,4 @@
-// Still-air heuristic (low boundary layer and calm wind), used only in explanatory text.
+// Source: docs/DATA_SOURCES.md §1.2 — heuristic, used only in explanatory text.
 const LOW_MIXING_M = 300;
 const CALM_KMH = 5;
 

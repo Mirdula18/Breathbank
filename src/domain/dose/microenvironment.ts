@@ -1,6 +1,6 @@
 import type { Block, Mode, Place } from '../household/types';
 
-// Illustrative defaults, labelled as such in the UI.
+// Source: docs/MODELS.md §4. Illustrative defaults, labelled as such in the UI.
 
 /** Multiplier on outdoor PM2.5 while travelling by each mode. */
 export const TRANSIT_FACTOR: Readonly<Record<Mode, number>> = {

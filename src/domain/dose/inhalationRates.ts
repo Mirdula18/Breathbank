@@ -1,6 +1,6 @@
 import type { AgeBand, Intensity } from '../household/types';
 
-// Source: US EPA Exposure Factors Handbook (2011), Chapter 6,
+// Source: docs/MODELS.md §3 — US EPA Exposure Factors Handbook (2011), Chapter 6,
 // Table 6-2, mean short-term inhalation rates, males and females combined, m³/min.
 // Order: sleep, sedentary, light, moderate, high.
 type Row = readonly [number, number, number, number, number];

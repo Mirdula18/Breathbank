@@ -1,4 +1,4 @@
-// Source: CPCB National Air Quality Index (2014) breakpoints and averaging rules.
+// Source: docs/MODELS.md §2 (CPCB National AQI breakpoints and averaging rules).
 
 export const POLLUTANTS = ['pm25', 'pm10', 'no2', 'so2', 'o3', 'co'] as const;
 export type Pollutant = (typeof POLLUTANTS)[number];

@@ -8,12 +8,11 @@ to open the windows, when to run the purifier. Every swap shows **dose saved** a
 
 > Built for **Prompt Wars Virtual — Challenge 6: Urban Air Quality Assistant**.
 
-- **Live app:** https://breathbank.pages.dev
-- **Try it in one click:** pick a sample household (parent, senior, commuter, student and more)
-  on the start screen; the live forecast for its city loads automatically.
+- **Live app:** {{LIVE_URL}}
+- **Demo video:** {{VIDEO_URL}}
+- **Evaluator scenarios (one click each):** [`docs/TEST_SCENARIOS.md`](docs/TEST_SCENARIOS.md)
 
-[![CI](https://github.com/Mirdula18/Breathbank/actions/workflows/ci.yml/badge.svg)](https://github.com/Mirdula18/Breathbank/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/Mirdula18/Breathbank/actions/workflows/codeql.yml/badge.svg)](https://github.com/Mirdula18/Breathbank/actions/workflows/codeql.yml)
+[![CI](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml)
 
 ## Why a ledger?
 
@@ -57,15 +56,14 @@ it didn't receive. AI works out of the box with the site's key, held as a Cloudf
 secret in a Pages Function; you can use your own key instead. Without either, the whole app
 works with built-in explanations.
 
-Code layout: `src/domain` (pure, deterministic formulas) → `src/services` (Open-Meteo and Gemini
-transport with Zod parsing) → `src/ai` (prompts, schemas, guards) → `src/features` (React UI).
-`server/` and `functions/` hold the Cloudflare Pages Functions for the site-held key.
+Details: [Architecture](docs/ARCHITECTURE.md) · [Models & formulas](docs/MODELS.md) ·
+[AI design](docs/AI_DESIGN.md) · [Data sources](docs/DATA_SOURCES.md)
 
 ## Run locally
 
 ```bash
-git clone https://github.com/Mirdula18/Breathbank.git
-cd Breathbank
+git clone https://github.com/{{GITHUB_REPO}}.git
+cd breathbank
 npm ci
 npm run dev          # http://localhost:5173
 ```
@@ -107,17 +105,17 @@ Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run 
 ## Quality
 
 - **Code quality:** strict TypeScript; lint budgets as errors (complexity ≤ 8, functions ≤ 50
-  lines, files ≤ 200 lines); layered architecture enforced by lint; CI runs every check on each push.
+  lines, files ≤ 200 lines); layered architecture enforced by lint. [Details](docs/CODE_QUALITY.md)
 - **Security:** no secrets in the repo; strict CSP with no `unsafe-inline` and Trusted Types;
   Gemini key held as a Cloudflare secret behind a closed proxy (own key optional, memory only);
-  validated inputs and AI outputs; CI runs CodeQL, gitleaks and `npm audit`, with Actions
-  pinned by commit SHA and Dependabot updates. [SECURITY.md](SECURITY.md)
-- **Testing:** 269 unit, property and component tests (99.6 % line coverage; 100 % in the
+  validated inputs and AI outputs. [SECURITY.md](SECURITY.md)
+- **Testing:** 209 unit, property and component tests (99.6 % line coverage; 100 % in the
   domain layer) plus Playwright journeys on desktop and mobile with axe and CSP checks.
+  [Testing](docs/TESTING.md)
 - **Accessibility:** WCAG 2.2 AA; axe-clean on every screen; full keyboard; tables behind
-  every chart.
+  every chart. [Accessibility](docs/ACCESSIBILITY.md)
 - **Efficiency:** no UI/chart/icon libraries; the AI layer loads only when AI is used and the
-  SDK only with your own key; initial JS 118.29 KB gzip, CSS 5.1 KB.
+  SDK only with your own key; initial JS 117.65 KB gzip, CSS 4.9 KB.
 
 ## Data sources and attribution
 
@@ -129,8 +127,8 @@ MoHFW/NCDC 2024 advisory, WHO 2021. Emission factors: India GHG Program (2015).
 
 ## How GenAI was used
 
-- **Building:** developed with Claude Code from written specifications (prompt-driven
-  development). Runtime prompts are versioned in code (`PROMPT_VERSION`, part of the AI cache key).
+- **Building:** developed with Claude Code from the specs in `docs/` (prompt-driven development).
+  Build prompts and runtime prompt versions: [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md).
 - **Runtime:** Gemini (`gemini-3.5-flash-lite` by default) for routine parsing and
   explanations, under schema validation and a numeric guard.
 

@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Design tokens — every text/background pair meets WCAG 2.2 AA contrast. */
+/* Design tokens — contrast ratios documented in docs/ACCESSIBILITY.md §2. */
 :root {
   --bg: #ffffff;
   --surface: #f5f7f9;

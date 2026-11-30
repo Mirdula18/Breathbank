@@ -8,7 +8,7 @@ import { Card } from '@/ui/Card';
 import type { SampleHousehold } from './sampleKit';
 import { SAMPLE_HOUSEHOLDS } from './samples';
 
-/** One-click sample households for evaluators. */
+/** One-click sample households for evaluators (TEST_SCENARIOS S1–S7). */
 export function SamplePicker(): JSX.Element {
   const titleId = useId();
   const load = useHouseholdStore((s) => s.load);
