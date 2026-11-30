@@ -4,6 +4,14 @@
   "version": "0.2.0",
   "description": "A daily ledger of the smog each household member breathes in, with swaps that cut it. Live data for India.",
   "license": "MIT",
+  "homepage": "https://breathbank.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mirdula18/Breathbank.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mirdula18/Breathbank/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

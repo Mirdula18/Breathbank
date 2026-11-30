@@ -13,3 +13,7 @@ reports
 .dev.vars
 *.log
 .DS_Store
+
+# Personal submission drafts (kept locally, not part of the project)
+docs/DEMO_SCRIPT.md
+docs/LINKEDIN_POST.md
