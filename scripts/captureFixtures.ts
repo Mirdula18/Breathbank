@@ -1,4 +1,4 @@
-// Records real Open-Meteo responses into tests/fixtures for local test runs (DATA_SOURCES §7).
+// Records real Open-Meteo responses into tests/fixtures for local test runs.
 // Usage: npm run fixtures:capture   (needs internet access; writes *.recorded-YYYY-MM-DD.json)
 import { writeFileSync } from 'node:fs';
 

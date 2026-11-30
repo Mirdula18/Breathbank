@@ -1,6 +1,6 @@
 import type { SelectedPlace } from '@/stores/location';
 
-// Approximate bounding box of India (DATA_SOURCES §1.3).
+// Approximate bounding box of India, in degrees.
 const INDIA = { minLat: 6, maxLat: 37.6, minLon: 68, maxLon: 97.5 };
 
 /** True when coordinates fall inside India's bounding box. */

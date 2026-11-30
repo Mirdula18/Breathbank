@@ -1,6 +1,6 @@
 import { at, b, homeOf, person, type SampleHousehold } from './sampleKit';
 
-// Source: docs/TEST_SCENARIOS.md S2, S4, S5.
+// Sample households: south and west India.
 export const rohan: SampleHousehold = {
   id: 's2-mumbai',
   title: 'Rohan, Mumbai',

@@ -91,7 +91,7 @@ Patterns that keep you under budget:
 - Exported functions: explicit return types and a one-line JSDoc stating units.
 - Units in names: `pm25Ugm3`, `doseUg`, `durationMin`, `co2Kg`, `cadrM3h`, `areaM2`.
 - All domain constants live in `constants.ts` files with a `// Source:` comment
-  pointing to `docs/MODELS.md` or `docs/DATA_SOURCES.md`.
+  naming the external source (agency, publication, year); details stay in `docs/MODELS.md`.
 - Times: ISO strings from the API in `Asia/Kolkata`; domain works in local hour indices 0–23.
 - UI strings live in `src/i18n/en.ts` (typed catalog); no hard-coded copy in components.
 - Conventional Commits: `feat(dose): …`, `test(aqi): …`, `docs: …`. One phase task per commit.
@@ -133,6 +133,9 @@ Phases 0–5 are implemented (see `docs/TASKS.md`). Next: deploy to Cloudflare P
 live-data scenario smoke test, record the demo, then Phase 6 (submission).
 
 ## 10. Docs map
+
+`docs/` is kept locally and is gitignored (not published). Code comments and the README must
+stand on their own: cite external sources directly, never a path inside `docs/`.
 
 | File | Use it when |
 |---|---|

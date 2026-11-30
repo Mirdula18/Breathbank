@@ -1,7 +1,7 @@
 import * as z from 'zod/mini';
 import { err, ok, type Result } from '../src/domain/shared/result';
 
-// Source: docs/AI_DESIGN.md §2 — same generation settings as the browser SDK path.
+// Same generation settings as the browser SDK path.
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 20_000;
 const TEMPERATURE = 0.3;

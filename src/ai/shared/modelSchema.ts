@@ -1,6 +1,6 @@
 // Gemini's constrained decoding refuses schemas with many size and pattern limits
 // ("too many states for serving"). The model gets the structure, required fields and enums;
-// the Zod schema still enforces every limit on the answer (AI_DESIGN §4).
+// the Zod schema still enforces every limit on the answer.
 // Our schemas have no properties named like these keywords, so a plain key filter is safe.
 const DROPPED_KEYWORDS = new Set([
   '$schema',

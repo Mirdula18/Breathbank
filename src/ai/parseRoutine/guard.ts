@@ -43,7 +43,7 @@ const toDraftBlock = (raw: RawBlock, inputNumbers: ReadonlySet<string>): DraftBl
   };
 };
 
-/** Schema check, member references, valid times, and distances copied from the user's text (AI_DESIGN §5.2). */
+/** Schema check, member references, valid times, and distances copied from the user's text. */
 export const guardRoutine = (
   raw: unknown,
   description: string,

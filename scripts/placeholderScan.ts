@@ -1,4 +1,4 @@
-// Release gate (docs/CODE_QUALITY.md §6): fails if placeholders remain in shipped files.
+// Release gate: fails if placeholders remain in shipped files.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

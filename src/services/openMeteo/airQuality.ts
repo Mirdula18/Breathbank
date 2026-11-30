@@ -14,7 +14,7 @@ export interface AirQualityData {
   readonly rejectedValues: number;
 }
 
-// Physical bounds in µg/m³ beyond which values are treated as errors (DATA_SOURCES §6).
+// Physical bounds in µg/m³ beyond which values are treated as errors.
 const MAX_UGM3: Readonly<Record<Pollutant, number>> = {
   pm25: 2000,
   pm10: 4000,

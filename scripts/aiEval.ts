@@ -1,4 +1,4 @@
-// Live evaluation of the explainSwaps prompt (docs/PROMPT_LOG.md).
+// Live evaluation of the explainSwaps prompt against sample households.
 // Usage: GEMINI_API_KEY=... npm run ai:eval   — the key is read from the shell, never from a file.
 import { runExplainSwaps } from '../src/ai/explainSwaps/run';
 import { hourlyIndex } from '../src/domain/aqi/hourlyIndex';

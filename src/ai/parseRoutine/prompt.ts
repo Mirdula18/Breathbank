@@ -1,4 +1,4 @@
-// Source: docs/AI_DESIGN.md §7.2. Bump PROMPT_VERSION and log in docs/PROMPT_LOG.md on any change.
+// Routine-parsing prompt. Bump PROMPT_VERSION on any change (it is part of the cache key).
 export const PROMPT_VERSION = 2;
 
 export const ROUTINE_SYSTEM = `You convert a person's description of their household's day into a structured draft.

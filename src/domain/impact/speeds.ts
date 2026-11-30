@@ -1,6 +1,6 @@
 import type { Mode } from '../household/types';
 
-// Source: docs/MODELS.md §9. Illustrative door-to-door speeds in km/h, including access.
+// Illustrative door-to-door speeds in km/h, including access.
 const SPEED_KMH: Readonly<Record<Mode, number>> = {
   walk: 5,
   cycle: 12,

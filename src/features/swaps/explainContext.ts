@@ -17,7 +17,7 @@ const airFacts = (plan: Plan): ExplainContext['air'] => ({
   stillAirUntil: plan.stillUntilHour === null ? null : hourLabel(plan.stillUntilHour),
 });
 
-/** Builds the numbers-only context sent to Gemini (AI_DESIGN §4.2). All values pre-rounded. */
+/** Builds the numbers-only context sent to Gemini. All values pre-rounded. */
 export const buildExplainContext = (input: {
   readonly plan: Plan;
   readonly place: string;

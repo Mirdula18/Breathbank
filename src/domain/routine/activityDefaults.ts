@@ -1,6 +1,6 @@
 import type { ActivityKind, Intensity, Mode, Place } from '../household/types';
 
-// Source: docs/MODELS.md §3 (default intensity by activity kind) and §4 (places).
+// Default breathing intensity and place for each activity kind.
 
 interface KindDefaults {
   readonly place: Place;

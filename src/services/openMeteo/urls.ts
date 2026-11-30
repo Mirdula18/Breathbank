@@ -1,4 +1,4 @@
-// Source: docs/DATA_SOURCES.md §1.
+// Open-Meteo endpoints: https://open-meteo.com/en/docs
 export const AIR_QUALITY_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
 export const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 export const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';

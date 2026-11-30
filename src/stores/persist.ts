@@ -3,7 +3,7 @@ import { createJSONStorage, type PersistOptions } from 'zustand/middleware';
 
 /**
  * Persist options that validate stored state with Zod on load and fall back to the
- * initial state when it is invalid (ARCHITECTURE §4).
+ * initial state when it is invalid.
  */
 export const validatedPersist = <S, P>(options: {
   readonly name: string;

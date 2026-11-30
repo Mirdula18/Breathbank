@@ -4,7 +4,7 @@ import type { HourlyIndex } from '../aqi/hourlyIndex';
 import { hourShares } from '../dose/slots';
 import type { Block } from '../household/types';
 
-// Source: docs/MODELS.md §8 — CPCB bands with the MoHFW/NCDC 2024 advisory.
+// Source: CPCB bands with the MoHFW/NCDC 2024 advisory.
 export type Verdict = 'go' | 'go_light' | 'limit' | 'prefer_clean' | 'avoid' | 'stay_in';
 
 const TABLE: Readonly<Record<Band, readonly [general: Verdict, sensitive: Verdict]>> = {

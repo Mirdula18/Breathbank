@@ -6,7 +6,7 @@ const time = (ms: number): string =>
 
 const forecastLabel = (iso: string | null): string => (iso ? `${iso.replace('T', ' ')} IST` : '—');
 
-/** Source line, timestamps and the honesty note (DATA_SOURCES §2–§3). */
+/** Source line, timestamps and the note that values are model estimates. */
 export function DataSource(props: {
   readonly forecastHourIso: string | null;
   readonly fetchedAt: number;

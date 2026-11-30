@@ -1,4 +1,4 @@
-// Source: docs/MODELS.md §6 (unit conversions).
+// Unit conversions.
 
 /** Cubic metres per hour in one cubic foot per minute. */
 const M3H_PER_CFM = 1.699;

@@ -1,4 +1,4 @@
-// Source: docs/AI_DESIGN.md §6 — strip control and invisible format characters
+// Input hygiene: strip control and invisible format characters
 // (incl. zero-width and bidi overrides), collapse whitespace, cap length.
 
 /** Cleans user free text before it is sent to a model. */

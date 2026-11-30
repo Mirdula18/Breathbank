@@ -2,7 +2,7 @@ import type { Block, Home, Member } from '@/domain/household/types';
 import { makeBlock, type BlockInput } from '@/domain/routine/makeBlock';
 import type { SelectedPlace } from '@/stores/location';
 
-// Helpers for sample households for evaluators (docs/TEST_SCENARIOS.md S1–S7). Profiles only — never air data.
+// Helpers for sample households for evaluators. Profiles only — never air data.
 export const at = (hour: number, minute = 0): number => hour * 60 + minute;
 export const b = (input: BlockInput): Block => makeBlock(input);
 const day = <T>(value: T): T[] => Array.from({ length: 24 }, () => value);

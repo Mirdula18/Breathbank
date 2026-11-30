@@ -19,6 +19,6 @@ const buildPrompt = (body: Readonly<Record<string, unknown>>): TaskPrompt | null
   };
 };
 
-/** POST /api/gemini/explain { context, model? } → { result } (AI_DESIGN §4.2). */
+/** POST /api/gemini/explain { context, model? } → { result }. */
 export const onRequest = (context: FunctionContext): Promise<Response> =>
   handleTask(context, { build: buildPrompt });
