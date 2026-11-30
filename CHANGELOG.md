@@ -13,6 +13,8 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
 ### Fixed
 - README: live app and repository links, CI and CodeQL badges, current test and bundle figures.
 - `security.txt` points to this repository.
+- Prompt delimiters: `stripTags` repeats until no tag remains, so nested input such as
+  `<<user_text>user_text>` cannot rebuild a delimiter (found by CodeQL).
 - Settings: the "use my own key" disclosure shows its expand marker like the other disclosures.
 
 ## [0.2.0] — 2026-11-29

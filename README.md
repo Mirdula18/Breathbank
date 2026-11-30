@@ -110,7 +110,7 @@ Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run 
   Gemini key held as a Cloudflare secret behind a closed proxy (own key optional, memory only);
   validated inputs and AI outputs; CI runs CodeQL, gitleaks and `npm audit`, with Actions
   pinned by commit SHA and Dependabot updates. [SECURITY.md](SECURITY.md)
-- **Testing:** 267 unit, property and component tests (99.6 % line coverage; 100 % in the
+- **Testing:** 269 unit, property and component tests (99.6 % line coverage; 100 % in the
   domain layer) plus Playwright journeys on desktop and mobile with axe and CSP checks.
   [Testing](docs/TESTING.md)
 - **Accessibility:** WCAG 2.2 AA; axe-clean on every screen; full keyboard; tables behind

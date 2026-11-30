@@ -84,7 +84,7 @@ branches 90; per-folder `src/domain/**`: lines 100, branches 95. CI fails below.
   `page.route` with the same fixtures, re-timed so their middle day is "today".
 - **Runtime never uses mocks** — enforced by lint (`no-restricted-imports`, path zones).
 
-Current results: 267 Vitest tests (unit, property, component, server); coverage 99.6 % lines,
+Current results: 269 Vitest tests (unit, property, component, server); coverage 99.6 % lines,
 92.5 % branches; `src/domain` 100 % lines. 11 Playwright tests × desktop + mobile pass
 with zero CSP violations, zero console errors and zero axe violations.
 
