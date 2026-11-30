@@ -49,7 +49,7 @@ Notes:
   code uses `innerHTML`, so no policy is needed. Playwright asserts zero CSP/TT violations
   on every screen of the production build served with these headers. If a dependency
   ever causes an unfixable TT violation, remove only the two Trusted Types directives,
-  record why in `docs/ARCHITECTURE.md §8`, and keep everything else.
+  record why in the CHANGELOG, and keep everything else.
 - Every header value must be recognised by current browsers (unknown Permissions-Policy
   features log console errors, which cost Lighthouse Best Practices points).
 - `_headers` lives in `public/` so Vite copies it into `dist/`.
@@ -120,8 +120,9 @@ Google quota before sharing the URL.
 
 No accounts, cookies, analytics or trackers. Nothing leaves the browser except: forecast
 requests (coordinates to Open-Meteo), geocoding queries, and — only with AI on — the
-data listed in `docs/AI_DESIGN.md §9` (to this site's `/api/gemini/*` function, which forwards
-it to Google, or straight to Google with your own key). The function keeps nothing. "Clear my data" removes everything local.
+city name, nicknames, age bands, a sensitivity flag, computed numbers and (for "Describe your
+day") the text you typed — to this site's `/api/gemini/*` function, which forwards it to Google,
+or straight to Google with your own key. Coordinates and real names are never sent. The function keeps nothing. "Clear my data" removes everything local.
 
 ## 6. Supply chain and CI
 

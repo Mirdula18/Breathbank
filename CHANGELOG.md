@@ -10,6 +10,10 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
   desktop + mobile, gitleaks over the full history) and `codeql.yml`; Dependabot for npm and
   Actions. Every Action is pinned by commit SHA.
 
+### Changed
+- Project docs (`docs/`) are kept locally and no longer published; README and code comments
+  stand on their own and cite external sources directly.
+
 ### Fixed
 - README: live app and repository links, CI and CodeQL badges, current test and bundle figures.
 - `security.txt` points to this repository.
@@ -45,5 +49,5 @@ versioning: [SemVer](https://semver.org/). One release per challenge submission 
 - Strict CSP with Trusted Types.
 
 ### Added
-- Project specification: PRD, architecture, data sources, models, AI design, security,
-  testing, accessibility, test scenarios and phased build plan.
+- Project specification (kept outside the repository): product, architecture, data sources,
+  models, AI design, testing, accessibility and test scenarios.

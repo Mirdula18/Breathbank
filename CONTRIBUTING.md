@@ -6,9 +6,8 @@
 4. Commit with Conventional Commits (`feat(swaps): add carpool generator`).
 5. Before opening a PR: `npm run check` must pass with zero warnings, and `npm run e2e`
    for UI changes.
-6. Any change to formulas or constants updates `docs/MODELS.md` (with source) in the same PR.
-7. Any change to a Gemini prompt bumps `PROMPT_VERSION` and adds an entry to
-   `docs/PROMPT_LOG.md`.
-8. New dependencies need an entry in `docs/ARCHITECTURE.md §8 Decisions`.
+6. Any change to formulas or constants keeps the `// Source:` comment next to the constant.
+7. Any change to a Gemini prompt bumps `PROMPT_VERSION` and adds a CHANGELOG entry.
+8. New dependencies need a reason in the PR description and a CHANGELOG entry.
 
 Security issues: see [`SECURITY.md`](SECURITY.md) — please do not open public issues.
