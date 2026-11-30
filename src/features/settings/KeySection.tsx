@@ -76,9 +76,7 @@ function OwnKeyDisclosure(props: {
 }): JSX.Element {
   return (
     <details open={props.hasKey} className="rounded-lg border border-line p-3">
-      <summary className="flex min-h-11 cursor-pointer items-center font-medium">
-        {en.settings.ownKey}
-      </summary>
+      <summary className="min-h-11 cursor-pointer py-2 font-medium">{en.settings.ownKey}</summary>
       <div className="mt-2">
         <KeyFormView form={props.form} hasKey={props.hasKey} />
       </div>
