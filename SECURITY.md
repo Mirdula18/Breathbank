@@ -17,7 +17,7 @@ for security problems. A `/.well-known/security.txt` file points to the same pla
 | App integrity | XSS through AI output or user input | text-only rendering; lint bans `dangerouslySetInnerHTML` and inline `style`; Trusted Types |
 | AI output | prompt injection, invented numbers | delimiters, schema lock, enum/length limits, numeric guard, per-card fallback |
 | Supply chain | malicious/vulnerable dependency | minimal deps, lockfile, `npm audit`, Dependabot, CodeQL, pinned GitHub Actions SHAs |
-| Repo secrets | accidental commit | `.gitignore`, gitleaks in CI and pre-commit, GitHub secret scanning + push protection |
+| Repo secrets | accidental commit | `.gitignore`, gitleaks on every push and PR (full history), GitHub secret scanning + push protection |
 
 ## 2. HTTP security headers (`public/_headers`)
 
@@ -126,7 +126,8 @@ it to Google, or straight to Google with your own key). The function keeps nothi
 ## 6. Supply chain and CI
 
 - Exact versions in `package-lock.json`; `npm ci` in CI.
-- CI: `npm audit --audit-level=high --omit=dev`, gitleaks, CodeQL (javascript-typescript),
+- CI (`.github/workflows/`): `npm audit --audit-level=high --omit=dev`, gitleaks, CodeQL
+  (javascript-typescript, security-extended),
   Dependabot (npm + GitHub Actions, weekly), Actions pinned by commit SHA,
   `permissions: contents: read` by default.
 - No `postinstall` scripts of our own; review new dependencies (ADR entry required).

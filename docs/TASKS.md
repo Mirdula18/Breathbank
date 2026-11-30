@@ -4,18 +4,18 @@ Work top to bottom. Each phase ends with a **gate**; do not start the next phase
 gate is green. Commit after each ticked item (Conventional Commits).
 
 
-## Status (29 Nov 2026)
+## Status (30 Nov 2026)
 
 | Phase | State |
 |---|---|
-| 0 Scaffold | Done, except deploy and optional pre-commit hooks |
+| 0 Scaffold | Done (deployed to https://breathbank.pages.dev) |
 | 1 Live data + AQI | Done (remaining constant checks listed below) |
 | 2 Dose, Home Air, ledger | Done |
 | 3 Swaps | Done |
 | 4 Gemini layer | Done; live eval run pending (needs your key) |
-| 5 Quality hardening | `npm run check` green; 20/20 E2E (Chromium + mobile); Lighthouse and Stryker runs pending |
-| 4b Server-held key | Done (0.2.0); Cloudflare secret, WAF rule and Google quota to set in the dashboards |
-| 6 Submission | Not started |
+| 5 Quality hardening | `npm run check` green in CI; 22/22 E2E (Chromium + mobile); Lighthouse and Stryker runs pending |
+| 4b Server-held key | Done (0.2.0); live on Pages with the Cloudflare secret; WAF rule and Google quota to set in the dashboards |
+| 6 Submission | In progress: deployed, README links filled, demo video next |
 
 ---
 
@@ -29,12 +29,12 @@ gate is green. Commit after each ticked item (Conventional Commits).
 - [x] jscpd, knip, size-limit (initial JS ≤ 120 KB gzip, CSS ≤ 15 KB).
 - [x] `public/_headers` from `SECURITY.md §2`; `_redirects` (`/* /index.html 200`); manifest; `security.txt`.
 - [x] `vite.config.ts`: `build.modulePreload.polyfill = false`, `esbuild.drop = ['console','debugger']` for build.
-- [x] GitHub Actions `ci.yml` + `codeql.yml` + Dependabot; Actions pinned by SHA.
-- [ ] Husky + lint-staged (eslint, prettier) + gitleaks pre-commit.
+- [x] GitHub Actions `ci.yml` (check, e2e, gitleaks) + `codeql.yml` + Dependabot; Actions pinned by SHA.
+- [x] No pre-commit hooks: CI runs the same checks (lint, format, gitleaks) on every push and PR.
 - [x] `src/domain/shared/result.ts`, `time.ts`, `units.ts` with tests.
 - [x] App shell: header, skip link, main, footer with data attribution; ErrorBoundary.
 - [x] README skeleton, LICENSE, CONTRIBUTING.md, CHANGELOG.md.
-- [ ] First Cloudflare Pages deploy (build `npm run build`, output `dist`).
+- [x] First Cloudflare Pages deploy (build `npm run build`, output `dist`).
 
 **Gate 0:** `npm run check` green; deployed shell passes securityheaders.com A+ and
 Lighthouse a11y 100.
@@ -100,7 +100,8 @@ degrades to templates without errors in the console.
 - [x] Client: `services/gemini/proxy.ts`, `AiAuth` + `makeCall`, `runTask(call)`, `useAiAuth`, status probe, Settings disclosure.
 - [x] Tests: `tests/unit/server/*`, proxy + server-mode pipeline, component server mode, `serverAi.spec.ts` e2e.
 - [x] Docs: SECURITY §3, ARCHITECTURE ADR 014/015, AI_DESIGN §2–3, README deploy steps.
-- [ ] Cloudflare: `GEMINI_API_KEY` secret (Production + Preview), `NODE_VERSION=22`, WAF rule on `/api/*`.
+- [x] Cloudflare: `GEMINI_API_KEY` secret (Production + Preview); Node version from `.nvmrc`.
+- [ ] Cloudflare: WAF rate-limiting rule on `/api/*`.
 - [ ] Google Cloud: API quota + budget alert for the key's project.
 
 ## Phase 5 — Quality hardening (1 day)
@@ -117,10 +118,11 @@ degrades to templates without errors in the console.
 ## Phase 6 — Submission (½ day)
 
 - [ ] Run TEST_SCENARIOS S1–S8 on the deployed URL with live data; fix anything off.
-- [ ] Record demo video per `docs/DEMO_SCRIPT.md`; upload (unlisted).
-- [ ] Replace README tokens `{{LIVE_URL}}`, `{{VIDEO_URL}}`, `{{GITHUB_REPO}}`; bump `version`; CHANGELOG entry.
+- [ ] Record the demo video; upload (unlisted); add its link to the README.
+- [x] README links: live app, repository, CI and CodeQL badges; CHANGELOG entry.
+- [ ] Bump `version` for the submission release.
 - [ ] `npm run check:release` fully green (placeholder scan included).
-- [ ] Publish LinkedIn post (`docs/LINKEDIN_POST.md`).
+- [ ] Publish the LinkedIn post.
 - [ ] **Submission 1.**
 
 ### Submission strategy (only the final attempt counts)

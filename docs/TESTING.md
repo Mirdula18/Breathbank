@@ -84,8 +84,8 @@ branches 90; per-folder `src/domain/**`: lines 100, branches 95. CI fails below.
   `page.route` with the same fixtures, re-timed so their middle day is "today".
 - **Runtime never uses mocks** — enforced by lint (`no-restricted-imports`, path zones).
 
-Current results: 209 Vitest tests (unit, property, component); coverage 99.6 % lines,
-91.6 % branches; `src/domain` 100 % lines. 10 Playwright journeys × desktop + mobile pass
+Current results: 267 Vitest tests (unit, property, component, server); coverage 99.6 % lines,
+92.5 % branches; `src/domain` 100 % lines. 11 Playwright tests × desktop + mobile pass
 with zero CSP violations, zero console errors and zero axe violations.
 
 ## 5. E2E journeys (`tests/e2e/`)
@@ -105,17 +105,22 @@ E2E never calls live APIs. `wrangler pages dev` runs the real functions with no 
 `/api/gemini/status` reports `enabled: false` unless a spec mocks it (keep `.dev.vars` empty). A separate manual smoke (`docs/TEST_SCENARIOS.md`) runs
 against the deployed site with live data before each submission.
 
-## 6. CI (`.github/workflows/ci.yml`)
+## 6. CI (`.github/workflows/`)
+
+`ci.yml` runs on every push to `main` and every pull request, with read-only permissions and
+Actions pinned by commit SHA:
 
 ```
-install (npm ci) → lint (--max-warnings 0) → format:check → typecheck → test:cov
-→ dup (jscpd) → knip → build → size (size-limit) → e2e (Playwright, 3 browsers + mobile)
-→ lighthouse-ci (perf ≥ 95, a11y 100, best-practices 100, seo ≥ 90)
-→ gitleaks → npm audit --omit=dev --audit-level=high
-codeql.yml: weekly + on PR
+check:   npm ci → npm run check (lint, format, typecheck, test:cov, jscpd, knip, build, size)
+         → placeholder scan → npm audit --omit=dev --audit-level=high   (coverage uploaded)
+e2e:     npm ci → Playwright Chromium → build → Chromium desktop + Pixel 7 projects
+         (wrangler pages dev serves dist with the real _headers and functions)
+secrets: gitleaks over the full history (.gitleaks.toml)
 ```
-Coverage summary and Lighthouse report uploaded as artifacts; README shows CI and
-coverage badges.
+
+`codeql.yml` runs CodeQL (`security-extended`) on push, pull request and weekly.
+Dependabot (`.github/dependabot.yml`) proposes npm and GitHub Actions updates weekly.
+Firefox and WebKit projects exist in `playwright.config.ts` for local cross-browser runs.
 
 ## 7. Commands
 

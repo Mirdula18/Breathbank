@@ -63,7 +63,7 @@ src/
   i18n/         en.ts, hi.ts (AI/template output strings), types.ts
   styles/       index.css (Tailwind + tokens)
 tests/
-  unit/  component/  e2e/  fixtures/  msw/  property/
+  unit/  component/  property/  e2e/  fixtures/  helpers/ (fetch stubs)
 public/
   _headers  _redirects  manifest.webmanifest  icons/  .well-known/security.txt
 ```
@@ -119,7 +119,7 @@ state is discarded with a polite notice, never crashes.
   1.5 s after the last toggle; minimum 20 s between calls (client rate limit).
 - Code splitting: `ai/*` (prompts, schemas, guards) and `@google/genai` load only when a key is
   used (`features/ai/loadAi.ts`); `features/homeLab` and `features/summary` are lazy chunks.
-  Measured: initial JS 117.65 KB gzip (budget 120 KB), CSS 4.86 KB.
+  Measured: initial JS 118.29 KB gzip (budget 120 KB), CSS 5.12 KB.
 - No chart/UI/icon libraries; SVG components; system fonts.
 
 ## 6. Error and degradation matrix

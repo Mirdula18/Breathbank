@@ -8,11 +8,11 @@ to open the windows, when to run the purifier. Every swap shows **dose saved** a
 
 > Built for **Prompt Wars Virtual — Challenge 6: Urban Air Quality Assistant**.
 
-- **Live app:** {{LIVE_URL}}
-- **Demo video:** {{VIDEO_URL}}
+- **Live app:** https://breathbank.pages.dev
 - **Evaluator scenarios (one click each):** [`docs/TEST_SCENARIOS.md`](docs/TEST_SCENARIOS.md)
 
-[![CI](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{GITHUB_REPO}}/actions/workflows/ci.yml)
+[![CI](https://github.com/Mirdula18/Breathbank/actions/workflows/ci.yml/badge.svg)](https://github.com/Mirdula18/Breathbank/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Mirdula18/Breathbank/actions/workflows/codeql.yml/badge.svg)](https://github.com/Mirdula18/Breathbank/actions/workflows/codeql.yml)
 
 ## Why a ledger?
 
@@ -62,8 +62,8 @@ Details: [Architecture](docs/ARCHITECTURE.md) · [Models & formulas](docs/MODELS
 ## Run locally
 
 ```bash
-git clone https://github.com/{{GITHUB_REPO}}.git
-cd breathbank
+git clone https://github.com/Mirdula18/Breathbank.git
+cd Breathbank
 npm ci
 npm run dev          # http://localhost:5173
 ```
@@ -108,14 +108,15 @@ Requires Node (see `.nvmrc`). Full check: `npm run check`. End-to-end: `npm run 
   lines, files ≤ 200 lines); layered architecture enforced by lint. [Details](docs/CODE_QUALITY.md)
 - **Security:** no secrets in the repo; strict CSP with no `unsafe-inline` and Trusted Types;
   Gemini key held as a Cloudflare secret behind a closed proxy (own key optional, memory only);
-  validated inputs and AI outputs. [SECURITY.md](SECURITY.md)
-- **Testing:** 209 unit, property and component tests (99.6 % line coverage; 100 % in the
+  validated inputs and AI outputs; CI runs CodeQL, gitleaks and `npm audit`, with Actions
+  pinned by commit SHA and Dependabot updates. [SECURITY.md](SECURITY.md)
+- **Testing:** 267 unit, property and component tests (99.6 % line coverage; 100 % in the
   domain layer) plus Playwright journeys on desktop and mobile with axe and CSP checks.
   [Testing](docs/TESTING.md)
 - **Accessibility:** WCAG 2.2 AA; axe-clean on every screen; full keyboard; tables behind
   every chart. [Accessibility](docs/ACCESSIBILITY.md)
 - **Efficiency:** no UI/chart/icon libraries; the AI layer loads only when AI is used and the
-  SDK only with your own key; initial JS 117.65 KB gzip, CSS 4.9 KB.
+  SDK only with your own key; initial JS 118.29 KB gzip, CSS 5.1 KB.
 
 ## Data sources and attribution
 
